@@ -1,0 +1,25 @@
+# Dependencies & build output
+node_modules/
+vendor/
+.next/
+out/
+coverage/
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Local databases & uploads
+*.sqlite
+*.sqlite-journal
+backend/storage/app/public/*
+!backend/storage/app/public/.gitignore
+
+# Logs & OS files
+*.log
+.DS_Store
+Thumbs.db
+
+# Editors
+.vscode/
