@@ -1,0 +1,219 @@
+{
+  "meta": {
+    "brand": "Shiabul",
+    "defaultTitle": "Shiabul Islam | ソフトウェアエンジニア（PHP・Python・JavaScript）",
+    "description": "Md. Shiabul Islam のポートフォリオ、ブログ、リサーチノート。PHP・Python・JavaScript を使い、信頼できる Web プラットフォームを育てるソフトウェアエンジニアです。"
+  },
+  "nav": {
+    "primary": "メインナビゲーション",
+    "tabs": "クイックナビゲーション",
+    "home": "ホーム",
+    "about": "プロフィール",
+    "projects": "プロジェクト",
+    "blog": "ブログ",
+    "research": "リサーチ",
+    "now": "今",
+    "contact": "お問い合わせ",
+    "language": "言語を変更",
+    "languageLabel": "言語",
+    "chooseLanguage": "言語を選択",
+    "close": "閉じる",
+    "menu": "メニュー",
+    "skip": "メインコンテンツへ移動",
+    "downloadCv": "履歴書をダウンロード",
+    "tab": {
+      "home": "ホーム",
+      "work": "実績",
+      "blog": "ブログ",
+      "notes": "ノート",
+      "more": "その他"
+    }
+  },
+  "common": {
+    "minRead": "読了目安 {minutes} 分",
+    "present": "現在",
+    "empty": "ここにはまだ何も育っていません。またのぞいてください。",
+    "unavailableTitle": "池はいま静かです",
+    "unavailableBody": "コンテンツを読み込めませんでした。1 分ほどしてからもう一度お試しください。",
+    "pagination": "ページ送り",
+    "previous": "前のページ",
+    "next": "次のページ",
+    "pageN": "{n} ページ目",
+    "fallbackNotice": "このコンテンツはまだお使いの言語に翻訳されていないため、英語版を表示しています。",
+    "breadcrumb": "パンくずリスト",
+    "loading": "読み込み中…"
+  },
+  "status": {
+    "growing": "成長中",
+    "harvested": "収穫済み",
+    "casting": "投網中",
+    "caught": "釣果あり",
+    "seed": "種",
+    "castingPlural": "投網中",
+    "caughtPlural": "釣果あり",
+    "seedPlural": "種"
+  },
+  "footer": {
+    "blurb": "辛抱強く育てたソフトウェア。穏やかで丁寧、そして私が育った村に根ざしています。",
+    "navLabel": "フッターナビゲーション",
+    "explore": "サイトマップ",
+    "elsewhere": "その他のサイト",
+    "opensNewTab": "新しいタブで開きます",
+    "rights": "無断転載を禁じます。"
+  },
+  "home": {
+    "available": "新規プロジェクト受付中",
+    "greeting": "こんにちは、{name} です。",
+    "seeWork": "実績を見る",
+    "readBlog": "ブログを読む",
+    "latestWork": "最新の実績",
+    "harvest": "収穫",
+    "allProjects": "全 {count} 件のプロジェクト",
+    "aboutTitle": "私について",
+    "aboutSub": "村から",
+    "storyLead": "辛抱強く取り組み、",
+    "storyHighlight": "着実に収穫する",
+    "moreAbout": "私のストーリーを読む",
+    "basedIn": "拠点",
+    "roots": "ルーツ：バングラデシュの村",
+    "downloadCv": "履歴書をダウンロード",
+    "cvMeta": "PDF 履歴書",
+    "sayHello": "ごあいさつ",
+    "replyTime": "通常 24 時間以内に返信します",
+    "experienceTitle": "経歴",
+    "experienceSub": "川の道",
+    "noExperience": "経歴はまだ登録されていません。",
+    "writingTitle": "最新の記事",
+    "writingSub": "川のものがたり",
+    "allPosts": "すべての記事",
+    "researchTitle": "最新のリサーチ",
+    "allResearch": "すべてのリサーチ",
+    "ctaTitle": "一緒に何かを育てましょう",
+    "ctaBody": "構築したいプラットフォームや、見守りたいシステムはありますか？ぜひお聞かせください。",
+    "ctaButton": "お問い合わせ"
+  },
+  "about": {
+    "metaTitle": "プロフィール",
+    "metaDescription": "Md. Shiabul Islam の経歴、ストーリー、スキル、職務経験。",
+    "summary": "概要",
+    "story": "村から",
+    "experience": "職務経歴",
+    "skills": "スキル",
+    "education": "学歴",
+    "certifications": "資格",
+    "languages": "言語",
+    "testimonials": "いただいた言葉",
+    "downloadCv": "履歴書をダウンロード",
+    "contact": "お問い合わせ"
+  },
+  "projects": {
+    "metaTitle": "プロジェクト",
+    "metaDescription": "PHP・Python・JavaScript で作った病院システム、EC プラットフォーム、会議サイト、Web プロダクト。",
+    "subtitle": "収穫",
+    "intro": "プロジェクトはひとつひとつが畑です。種をまき、手をかけ、収穫します。",
+    "all": "すべて",
+    "filterLabel": "カテゴリでプロジェクトを絞り込む",
+    "role": "役割",
+    "year": "年",
+    "stack": "技術",
+    "live": "公開中",
+    "visit": "サイトを見る",
+    "opensNewTab": "新しいタブで開きます",
+    "storyTitle": "このプロジェクトの物語",
+    "step": {
+      "planting": "種まき",
+      "tending": "手入れ",
+      "harvest": "収穫"
+    },
+    "gallery": "ギャラリー",
+    "relatedPosts": "関連記事",
+    "previewAlt": "{title} のサイトプレビュー"
+  },
+  "blog": {
+    "metaTitle": "ブログ",
+    "metaDescription": "Web 開発、DevOps、そして PHP・Python・JavaScript で信頼できる Web プラットフォームを作ることについての記事。",
+    "subtitle": "川のものがたり",
+    "all": "すべて",
+    "filterLabel": "カテゴリで記事を絞り込む",
+    "searchLabel": "記事を検索",
+    "searchPlaceholder": "記事を検索…",
+    "search": "検索",
+    "resultsFor": "「{q}」の検索結果：{count, plural, other {# 件}}",
+    "noPosts": "検索条件に一致する記事はありません。",
+    "featured": "注目"
+  },
+  "research": {
+    "metaTitle": "リサーチ",
+    "metaDescription": "パフォーマンス、SEO、キュー、アーキテクチャに関するリサーチノート。最初の種から釣果まで。",
+    "subtitle": "釣りのノート",
+    "intro": "辛抱強い探究。投げ入れたアイデア、釣り上げたもの、まだ種のままのもの。",
+    "all": "すべて",
+    "filterLabel": "ステータスでリサーチを絞り込む",
+    "progress": "進捗"
+  },
+  "article": {
+    "progress": "読書の進み具合",
+    "toc": "このページの目次",
+    "languages": "利用可能な言語",
+    "share": "シェア",
+    "shareOn": "{network} でシェア",
+    "related": "続けて読む",
+    "copy": "コピー",
+    "copied": "コピーしました",
+    "copyFailed": "失敗"
+  },
+  "now": {
+    "metaTitle": "今",
+    "metaDescription": "いま作っているもの、学んでいること、読んでいる本。",
+    "subtitle": "池の日記",
+    "updated": "{date} 更新",
+    "itemsTitle": "いま",
+    "type": {
+      "building": "制作中",
+      "learning": "学習中",
+      "reading": "読書中"
+    },
+    "timelineTitle": "最近の波紋",
+    "sayHello": "ごあいさつ"
+  },
+  "contact": {
+    "metaTitle": "お問い合わせ",
+    "metaDescription": "プロジェクト、協業、お仕事のご相談は Md. Shiabul Islam までお気軽にどうぞ。",
+    "title": "お気軽に",
+    "titleHighlight": "ご相談ください",
+    "intro": "プロジェクトやアイデア、ご質問をお聞かせください。すべてのメッセージに目を通しています。",
+    "emailLabel": "メール",
+    "locationLabel": "拠点",
+    "fields": {
+      "name": "お名前",
+      "email": "メールアドレス",
+      "message": "メッセージ"
+    },
+    "placeholders": {
+      "name": "お名前",
+      "email": "you@email.com",
+      "message": "プロジェクトについて教えてください…"
+    },
+    "errors": {
+      "name": "お名前を入力してください（2〜100 文字）。",
+      "email": "有効なメールアドレスを入力してください。",
+      "message": "10〜3000 文字でメッセージを入力してください。"
+    },
+    "fixErrors": "強調表示された項目をご確認ください。",
+    "success": "ありがとうございます。24 時間以内にご返信します。",
+    "failed": "問題が発生しました。しばらくしてからもう一度お試しください。",
+    "rateLimited": "送信回数が多すぎます。1 分ほど待ってからお試しください。",
+    "send": "メッセージを送信",
+    "sending": "送信中…",
+    "replyTime": "通常 24 時間以内に返信します。"
+  },
+  "errors": {
+    "notFoundTitle": "このページは川下へ流れていきました",
+    "notFoundBody": "お探しのページが見つかりませんでした。ホームかブログをお試しください。",
+    "home": "ホームへ戻る",
+    "blog": "ブログを読む",
+    "errorTitle": "問題が発生しました",
+    "errorBody": "ページを表示できませんでした。もう一度お試しください。",
+    "retry": "再試行"
+  }
+}

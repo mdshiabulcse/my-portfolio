@@ -1,0 +1,219 @@
+{
+  "meta": {
+    "brand": "Shiabul",
+    "defaultTitle": "Shiabul Islam | Ingénieur logiciel (PHP, Python et JavaScript)",
+    "description": "Portfolio, blog et carnet de recherche de Md. Shiabul Islam — ingénieur logiciel travaillant avec PHP, Python et JavaScript, qui développe des plateformes web fiables."
+  },
+  "nav": {
+    "primary": "Navigation principale",
+    "tabs": "Navigation rapide",
+    "home": "Accueil",
+    "about": "À propos",
+    "projects": "Projets",
+    "blog": "Blog",
+    "research": "Recherche",
+    "now": "Maintenant",
+    "contact": "Contact",
+    "language": "Changer de langue",
+    "languageLabel": "Langue",
+    "chooseLanguage": "Choisir la langue",
+    "close": "Fermer",
+    "menu": "Menu",
+    "skip": "Aller au contenu principal",
+    "downloadCv": "Télécharger le CV",
+    "tab": {
+      "home": "Accueil",
+      "work": "Projets",
+      "blog": "Blog",
+      "notes": "Notes",
+      "more": "Plus"
+    }
+  },
+  "common": {
+    "minRead": "{minutes} min de lecture",
+    "present": "Aujourd'hui",
+    "empty": "Rien n'a encore poussé ici. Revenez bientôt.",
+    "unavailableTitle": "L'étang est calme pour le moment",
+    "unavailableBody": "Le contenu n'a pas pu être chargé. Réessayez dans une minute.",
+    "pagination": "Pagination",
+    "previous": "Page précédente",
+    "next": "Page suivante",
+    "pageN": "Page {n}",
+    "fallbackNotice": "Ce contenu n'est pas encore disponible dans votre langue ; la version anglaise est affichée.",
+    "breadcrumb": "Fil d'Ariane",
+    "loading": "Chargement…"
+  },
+  "status": {
+    "growing": "En croissance",
+    "harvested": "Récolté",
+    "casting": "Lancer",
+    "caught": "Pêché",
+    "seed": "Graine",
+    "castingPlural": "Lancer",
+    "caughtPlural": "Pêchés",
+    "seedPlural": "Graines"
+  },
+  "footer": {
+    "blurb": "Des logiciels cultivés avec patience : calmes, soignés et enracinés dans le village où j'ai grandi.",
+    "navLabel": "Navigation du pied de page",
+    "explore": "Explorer",
+    "elsewhere": "Ailleurs",
+    "opensNewTab": "s'ouvre dans un nouvel onglet",
+    "rights": "Tous droits réservés."
+  },
+  "home": {
+    "available": "Disponible pour de nouveaux projets",
+    "greeting": "Bonjour, je suis {name}.",
+    "seeWork": "Voir mes projets",
+    "readBlog": "Lire le blog",
+    "latestWork": "Derniers projets",
+    "harvest": "la récolte",
+    "allProjects": "Les {count} projets",
+    "aboutTitle": "À propos de moi",
+    "aboutSub": "depuis le village",
+    "storyLead": "Un travail patient,",
+    "storyHighlight": "une récolte régulière",
+    "moreAbout": "Lire toute mon histoire",
+    "basedIn": "Basé à",
+    "roots": "Racines : un village du Bangladesh",
+    "downloadCv": "Télécharger le CV",
+    "cvMeta": "CV au format PDF",
+    "sayHello": "Dire bonjour",
+    "replyTime": "Je réponds en général sous 24 heures",
+    "experienceTitle": "Expérience",
+    "experienceSub": "le chemin de la rivière",
+    "noExperience": "Aucune expérience renseignée pour le moment.",
+    "writingTitle": "Derniers articles",
+    "writingSub": "histoires de rivière",
+    "allPosts": "Tous les articles",
+    "researchTitle": "Dernières recherches",
+    "allResearch": "Toutes les recherches",
+    "ctaTitle": "Faisons grandir quelque chose ensemble",
+    "ctaBody": "Une plateforme à construire ou un système à entretenir ? J'aimerais en discuter.",
+    "ctaButton": "Me contacter"
+  },
+  "about": {
+    "metaTitle": "À propos",
+    "metaDescription": "Parcours, histoire, compétences et expérience de Md. Shiabul Islam.",
+    "summary": "Résumé",
+    "story": "Depuis le village",
+    "experience": "Expérience",
+    "skills": "Compétences",
+    "education": "Formation",
+    "certifications": "Certifications",
+    "languages": "Langues",
+    "testimonials": "Témoignages",
+    "downloadCv": "Télécharger le CV",
+    "contact": "Me contacter"
+  },
+  "projects": {
+    "metaTitle": "Projets",
+    "metaDescription": "Systèmes hospitaliers, plateformes e-commerce, sites de conférences et produits web créés avec PHP, Python et JavaScript.",
+    "subtitle": "la récolte",
+    "intro": "Chaque projet est un champ : planté, entretenu puis récolté.",
+    "all": "Tous",
+    "filterLabel": "Filtrer les projets par catégorie",
+    "role": "Rôle",
+    "year": "Année",
+    "stack": "Technologies",
+    "live": "En ligne",
+    "visit": "Visiter le site",
+    "opensNewTab": "s'ouvre dans un nouvel onglet",
+    "storyTitle": "L'histoire de ce projet",
+    "step": {
+      "planting": "Plantation",
+      "tending": "Entretien",
+      "harvest": "Récolte"
+    },
+    "gallery": "Galerie",
+    "relatedPosts": "Articles liés",
+    "previewAlt": "Aperçu du site {title}"
+  },
+  "blog": {
+    "metaTitle": "Blog",
+    "metaDescription": "Articles sur le développement web, le DevOps et la création de plateformes web fiables avec PHP, Python et JavaScript.",
+    "subtitle": "histoires de rivière",
+    "all": "Tous",
+    "filterLabel": "Filtrer les articles par catégorie",
+    "searchLabel": "Rechercher des articles",
+    "searchPlaceholder": "Rechercher des articles…",
+    "search": "Rechercher",
+    "resultsFor": "{count, plural, one {# résultat} other {# résultats}} pour « {q} »",
+    "noPosts": "Aucun article ne correspond à votre recherche.",
+    "featured": "À la une"
+  },
+  "research": {
+    "metaTitle": "Recherche",
+    "metaDescription": "Notes de recherche sur la performance, le SEO, les files d’attente et l’architecture — de la première graine à la prise.",
+    "subtitle": "carnet de pêche",
+    "intro": "Une exploration patiente : des idées lancées, pêchées ou encore à l'état de graine.",
+    "all": "Toutes",
+    "filterLabel": "Filtrer la recherche par statut",
+    "progress": "Progression"
+  },
+  "article": {
+    "progress": "Progression de la lecture",
+    "toc": "Sur cette page",
+    "languages": "Langues disponibles",
+    "share": "Partager",
+    "shareOn": "Partager sur {network}",
+    "related": "Pour continuer",
+    "copy": "Copier",
+    "copied": "Copié",
+    "copyFailed": "Échec"
+  },
+  "now": {
+    "metaTitle": "Maintenant",
+    "metaDescription": "Ce que je construis, apprends et lis en ce moment.",
+    "subtitle": "le journal de l'étang",
+    "updated": "Mis à jour le {date}",
+    "itemsTitle": "En ce moment",
+    "type": {
+      "building": "Je construis",
+      "learning": "J'apprends",
+      "reading": "Je lis"
+    },
+    "timelineTitle": "Ondes récentes",
+    "sayHello": "Dire bonjour"
+  },
+  "contact": {
+    "metaTitle": "Contact",
+    "metaDescription": "Contactez Md. Shiabul Islam pour un projet, une collaboration ou une mission.",
+    "title": "Parlons",
+    "titleHighlight": "ensemble",
+    "intro": "Parlez-moi de votre projet, de votre idée ou de votre question. Je lis chaque message moi-même.",
+    "emailLabel": "E-mail",
+    "locationLabel": "Basé à",
+    "fields": {
+      "name": "Votre nom",
+      "email": "Adresse e-mail",
+      "message": "Message"
+    },
+    "placeholders": {
+      "name": "Votre nom",
+      "email": "vous@email.com",
+      "message": "Parlez-moi de votre projet…"
+    },
+    "errors": {
+      "name": "Veuillez saisir votre nom (2 à 100 caractères).",
+      "email": "Veuillez saisir une adresse e-mail valide.",
+      "message": "Veuillez écrire un message de 10 à 3000 caractères."
+    },
+    "fixErrors": "Veuillez vérifier les champs signalés.",
+    "success": "Merci ! Je vous répondrai sous 24 heures.",
+    "failed": "Un problème est survenu. Veuillez réessayer dans un instant.",
+    "rateLimited": "Trop de messages. Patientez une minute puis réessayez.",
+    "send": "Envoyer le message",
+    "sending": "Envoi en cours…",
+    "replyTime": "Réponse en général sous 24 heures."
+  },
+  "errors": {
+    "notFoundTitle": "Cette page a dérivé au fil de l'eau",
+    "notFoundBody": "Nous n'avons pas trouvé ce que vous cherchiez. Essayez l'accueil ou le blog.",
+    "home": "Retour à l'accueil",
+    "blog": "Lire le blog",
+    "errorTitle": "Un problème est survenu",
+    "errorBody": "La page n'a pas pu être affichée. Veuillez réessayer.",
+    "retry": "Réessayer"
+  }
+}

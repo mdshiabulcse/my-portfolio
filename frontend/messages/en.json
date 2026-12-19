@@ -1,0 +1,219 @@
+{
+  "meta": {
+    "brand": "Shiabul",
+    "defaultTitle": "Shiabul Islam | Software Engineer (PHP, Python & JavaScript)",
+    "description": "Portfolio, blog and research journal of Md. Shiabul Islam — a software engineer working across PHP, Python and JavaScript who grows reliable web platforms."
+  },
+  "nav": {
+    "primary": "Main navigation",
+    "tabs": "Quick navigation",
+    "home": "Home",
+    "about": "About",
+    "projects": "Projects",
+    "blog": "Blog",
+    "research": "Research",
+    "now": "Now",
+    "contact": "Contact",
+    "language": "Change language",
+    "languageLabel": "Language",
+    "chooseLanguage": "Choose language",
+    "close": "Close",
+    "menu": "Menu",
+    "skip": "Skip to main content",
+    "downloadCv": "Download CV",
+    "tab": {
+      "home": "Home",
+      "work": "Work",
+      "blog": "Blog",
+      "notes": "Notes",
+      "more": "More"
+    }
+  },
+  "common": {
+    "minRead": "{minutes} min read",
+    "present": "Present",
+    "empty": "Nothing has grown here yet. Please check back soon.",
+    "unavailableTitle": "The pond is quiet right now",
+    "unavailableBody": "The content could not be loaded. Please try again in a minute.",
+    "pagination": "Pagination",
+    "previous": "Previous page",
+    "next": "Next page",
+    "pageN": "Page {n}",
+    "fallbackNotice": "This content is not available in your language yet, so the English version is shown.",
+    "breadcrumb": "Breadcrumb",
+    "loading": "Loading…"
+  },
+  "status": {
+    "growing": "Growing",
+    "harvested": "Harvested",
+    "casting": "Casting",
+    "caught": "Caught",
+    "seed": "Seed",
+    "castingPlural": "Casting",
+    "caughtPlural": "Caught",
+    "seedPlural": "Seeds"
+  },
+  "footer": {
+    "blurb": "Software grown with patience: calm, careful and rooted in the village where I was raised.",
+    "navLabel": "Footer navigation",
+    "explore": "Explore",
+    "elsewhere": "Elsewhere",
+    "opensNewTab": "opens in a new tab",
+    "rights": "All rights reserved."
+  },
+  "home": {
+    "available": "Available for new projects",
+    "greeting": "Hello, I'm {name}.",
+    "seeWork": "See my work",
+    "readBlog": "Read the blog",
+    "latestWork": "Latest work",
+    "harvest": "the harvest",
+    "allProjects": "All {count} projects",
+    "aboutTitle": "About me",
+    "aboutSub": "from the village",
+    "storyLead": "Patient work,",
+    "storyHighlight": "steady harvest",
+    "moreAbout": "Read my full story",
+    "basedIn": "Based in",
+    "roots": "Roots: a village in Bangladesh",
+    "downloadCv": "Download CV",
+    "cvMeta": "PDF resume",
+    "sayHello": "Say hello",
+    "replyTime": "I usually reply within 24 hours",
+    "experienceTitle": "Experience",
+    "experienceSub": "the river path",
+    "noExperience": "No experience listed yet.",
+    "writingTitle": "Latest writing",
+    "writingSub": "river stories",
+    "allPosts": "All posts",
+    "researchTitle": "Latest research",
+    "allResearch": "All research",
+    "ctaTitle": "Let's grow something together",
+    "ctaBody": "Have a platform to build or a system to look after? I'd love to hear about it.",
+    "ctaButton": "Get in touch"
+  },
+  "about": {
+    "metaTitle": "About",
+    "metaDescription": "Résumé, story, skills and experience of Md. Shiabul Islam.",
+    "summary": "Summary",
+    "story": "From the village",
+    "experience": "Experience",
+    "skills": "Skills",
+    "education": "Education",
+    "certifications": "Certifications",
+    "languages": "Languages",
+    "testimonials": "Kind words",
+    "downloadCv": "Download CV",
+    "contact": "Get in touch"
+  },
+  "projects": {
+    "metaTitle": "Projects",
+    "metaDescription": "Hospital systems, e-commerce platforms, conference sites and web products built with PHP, Python and JavaScript.",
+    "subtitle": "the harvest",
+    "intro": "Each project is a field: planted, tended and harvested.",
+    "all": "All",
+    "filterLabel": "Filter projects by category",
+    "role": "Role",
+    "year": "Year",
+    "stack": "Stack",
+    "live": "Live",
+    "visit": "Visit site",
+    "opensNewTab": "opens in a new tab",
+    "storyTitle": "The story of this project",
+    "step": {
+      "planting": "Planting",
+      "tending": "Tending",
+      "harvest": "Harvest"
+    },
+    "gallery": "Gallery",
+    "relatedPosts": "Related writing",
+    "previewAlt": "Website preview of {title}"
+  },
+  "blog": {
+    "metaTitle": "Blog",
+    "metaDescription": "Articles on web development, DevOps and building reliable web platforms with PHP, Python and JavaScript.",
+    "subtitle": "river stories",
+    "all": "All",
+    "filterLabel": "Filter articles by category",
+    "searchLabel": "Search articles",
+    "searchPlaceholder": "Search articles…",
+    "search": "Search",
+    "resultsFor": "{count, plural, one {# result} other {# results}} for “{q}”",
+    "noPosts": "No articles match your search.",
+    "featured": "Featured"
+  },
+  "research": {
+    "metaTitle": "Research",
+    "metaDescription": "Research notes on performance, SEO, queues and architecture — from first seed to catch.",
+    "subtitle": "fishing notes",
+    "intro": "Patient exploration: ideas cast, caught or still seeds.",
+    "all": "All",
+    "filterLabel": "Filter research by status",
+    "progress": "Progress"
+  },
+  "article": {
+    "progress": "Reading progress",
+    "toc": "On this page",
+    "languages": "Available languages",
+    "share": "Share",
+    "shareOn": "Share on {network}",
+    "related": "Keep reading",
+    "copy": "Copy",
+    "copied": "Copied",
+    "copyFailed": "Failed"
+  },
+  "now": {
+    "metaTitle": "Now",
+    "metaDescription": "What I am building, learning and reading right now.",
+    "subtitle": "the pond diary",
+    "updated": "Updated {date}",
+    "itemsTitle": "Right now",
+    "type": {
+      "building": "Building",
+      "learning": "Learning",
+      "reading": "Reading"
+    },
+    "timelineTitle": "Recent ripples",
+    "sayHello": "Say hello"
+  },
+  "contact": {
+    "metaTitle": "Contact",
+    "metaDescription": "Get in touch with Md. Shiabul Islam about projects, collaboration or work.",
+    "title": "Let's",
+    "titleHighlight": "talk",
+    "intro": "Tell me about your project, idea or question. I read every message myself.",
+    "emailLabel": "Email",
+    "locationLabel": "Based in",
+    "fields": {
+      "name": "Your name",
+      "email": "Email address",
+      "message": "Message"
+    },
+    "placeholders": {
+      "name": "Your name",
+      "email": "you@email.com",
+      "message": "Tell me about your project…"
+    },
+    "errors": {
+      "name": "Please enter your name (2–100 characters).",
+      "email": "Please enter a valid email address.",
+      "message": "Please write a message of 10 to 3000 characters."
+    },
+    "fixErrors": "Please check the highlighted fields.",
+    "success": "Thanks! I'll reply within 24 hours.",
+    "failed": "Something went wrong. Please try again in a moment.",
+    "rateLimited": "Too many messages. Please wait a minute and try again.",
+    "send": "Send message",
+    "sending": "Sending…",
+    "replyTime": "Usually replies within 24 hours."
+  },
+  "errors": {
+    "notFoundTitle": "This page has drifted downstream",
+    "notFoundBody": "We couldn't find what you were looking for. Try the home page or the blog.",
+    "home": "Back home",
+    "blog": "Read the blog",
+    "errorTitle": "Something went wrong",
+    "errorBody": "The page could not be displayed. Please try again.",
+    "retry": "Try again"
+  }
+}

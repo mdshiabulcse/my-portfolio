@@ -1,0 +1,219 @@
+{
+  "meta": {
+    "brand": "Shiabul",
+    "defaultTitle": "Shiabul Islam | Ingeniero de software (PHP, Python y JavaScript)",
+    "description": "Portafolio, blog y diario de investigación de Md. Shiabul Islam: ingeniero de software que trabaja con PHP, Python y JavaScript y crea plataformas web fiables."
+  },
+  "nav": {
+    "primary": "Navegación principal",
+    "tabs": "Navegación rápida",
+    "home": "Inicio",
+    "about": "Sobre mí",
+    "projects": "Proyectos",
+    "blog": "Blog",
+    "research": "Investigación",
+    "now": "Ahora",
+    "contact": "Contacto",
+    "language": "Cambiar idioma",
+    "languageLabel": "Idioma",
+    "chooseLanguage": "Elegir idioma",
+    "close": "Cerrar",
+    "menu": "Menú",
+    "skip": "Saltar al contenido principal",
+    "downloadCv": "Descargar CV",
+    "tab": {
+      "home": "Inicio",
+      "work": "Trabajo",
+      "blog": "Blog",
+      "notes": "Notas",
+      "more": "Más"
+    }
+  },
+  "common": {
+    "minRead": "{minutes} min de lectura",
+    "present": "Actualidad",
+    "empty": "Aquí todavía no ha crecido nada. Vuelve pronto.",
+    "unavailableTitle": "El estanque está en calma por ahora",
+    "unavailableBody": "No se pudo cargar el contenido. Inténtalo de nuevo en un minuto.",
+    "pagination": "Paginación",
+    "previous": "Página anterior",
+    "next": "Página siguiente",
+    "pageN": "Página {n}",
+    "fallbackNotice": "Este contenido aún no está disponible en tu idioma, así que se muestra la versión en inglés.",
+    "breadcrumb": "Ruta de navegación",
+    "loading": "Cargando…"
+  },
+  "status": {
+    "growing": "Creciendo",
+    "harvested": "Cosechado",
+    "casting": "Lanzando",
+    "caught": "Capturado",
+    "seed": "Semilla",
+    "castingPlural": "Lanzando",
+    "caughtPlural": "Capturados",
+    "seedPlural": "Semillas"
+  },
+  "footer": {
+    "blurb": "Software cultivado con paciencia: sereno, cuidadoso y con raíces en el pueblo donde crecí.",
+    "navLabel": "Navegación del pie de página",
+    "explore": "Explorar",
+    "elsewhere": "En otros sitios",
+    "opensNewTab": "se abre en una pestaña nueva",
+    "rights": "Todos los derechos reservados."
+  },
+  "home": {
+    "available": "Disponible para nuevos proyectos",
+    "greeting": "Hola, soy {name}.",
+    "seeWork": "Ver mi trabajo",
+    "readBlog": "Leer el blog",
+    "latestWork": "Trabajo reciente",
+    "harvest": "la cosecha",
+    "allProjects": "Los {count} proyectos",
+    "aboutTitle": "Sobre mí",
+    "aboutSub": "desde el pueblo",
+    "storyLead": "Trabajo paciente,",
+    "storyHighlight": "cosecha constante",
+    "moreAbout": "Leer mi historia completa",
+    "basedIn": "Vivo en",
+    "roots": "Raíces: un pueblo de Bangladés",
+    "downloadCv": "Descargar CV",
+    "cvMeta": "Currículum en PDF",
+    "sayHello": "Saluda",
+    "replyTime": "Suelo responder en 24 horas",
+    "experienceTitle": "Experiencia",
+    "experienceSub": "el camino del río",
+    "noExperience": "Aún no hay experiencia publicada.",
+    "writingTitle": "Últimos escritos",
+    "writingSub": "historias del río",
+    "allPosts": "Todos los artículos",
+    "researchTitle": "Investigación reciente",
+    "allResearch": "Toda la investigación",
+    "ctaTitle": "Cultivemos algo juntos",
+    "ctaBody": "¿Tienes una plataforma que construir o un sistema que cuidar? Me encantaría saberlo.",
+    "ctaButton": "Ponerse en contacto"
+  },
+  "about": {
+    "metaTitle": "Sobre mí",
+    "metaDescription": "Currículum, historia, habilidades y experiencia de Md. Shiabul Islam.",
+    "summary": "Resumen",
+    "story": "Desde el pueblo",
+    "experience": "Experiencia",
+    "skills": "Habilidades",
+    "education": "Formación",
+    "certifications": "Certificaciones",
+    "languages": "Idiomas",
+    "testimonials": "Palabras amables",
+    "downloadCv": "Descargar CV",
+    "contact": "Ponerse en contacto"
+  },
+  "projects": {
+    "metaTitle": "Proyectos",
+    "metaDescription": "Sistemas hospitalarios, plataformas de comercio electrónico, sitios de conferencias y productos web creados con PHP, Python y JavaScript.",
+    "subtitle": "la cosecha",
+    "intro": "Cada proyecto es un campo: sembrado, cuidado y cosechado.",
+    "all": "Todos",
+    "filterLabel": "Filtrar proyectos por categoría",
+    "role": "Rol",
+    "year": "Año",
+    "stack": "Tecnologías",
+    "live": "En línea",
+    "visit": "Visitar sitio",
+    "opensNewTab": "se abre en una pestaña nueva",
+    "storyTitle": "La historia de este proyecto",
+    "step": {
+      "planting": "Siembra",
+      "tending": "Cuidado",
+      "harvest": "Cosecha"
+    },
+    "gallery": "Galería",
+    "relatedPosts": "Artículos relacionados",
+    "previewAlt": "Vista previa del sitio {title}"
+  },
+  "blog": {
+    "metaTitle": "Blog",
+    "metaDescription": "Artículos sobre desarrollo web, DevOps y cómo crear plataformas web fiables con PHP, Python y JavaScript.",
+    "subtitle": "historias del río",
+    "all": "Todos",
+    "filterLabel": "Filtrar artículos por categoría",
+    "searchLabel": "Buscar artículos",
+    "searchPlaceholder": "Buscar artículos…",
+    "search": "Buscar",
+    "resultsFor": "{count, plural, one {# resultado} other {# resultados}} para «{q}»",
+    "noPosts": "Ningún artículo coincide con tu búsqueda.",
+    "featured": "Destacado"
+  },
+  "research": {
+    "metaTitle": "Investigación",
+    "metaDescription": "Notas de investigación sobre rendimiento, SEO, colas y arquitectura: de la primera semilla a la captura.",
+    "subtitle": "cuaderno de pesca",
+    "intro": "Exploración paciente: ideas lanzadas, capturadas o todavía semillas.",
+    "all": "Todas",
+    "filterLabel": "Filtrar investigación por estado",
+    "progress": "Progreso"
+  },
+  "article": {
+    "progress": "Progreso de lectura",
+    "toc": "En esta página",
+    "languages": "Idiomas disponibles",
+    "share": "Compartir",
+    "shareOn": "Compartir en {network}",
+    "related": "Sigue leyendo",
+    "copy": "Copiar",
+    "copied": "Copiado",
+    "copyFailed": "Error"
+  },
+  "now": {
+    "metaTitle": "Ahora",
+    "metaDescription": "Lo que estoy construyendo, aprendiendo y leyendo ahora mismo.",
+    "subtitle": "el diario del estanque",
+    "updated": "Actualizado el {date}",
+    "itemsTitle": "Ahora mismo",
+    "type": {
+      "building": "Construyendo",
+      "learning": "Aprendiendo",
+      "reading": "Leyendo"
+    },
+    "timelineTitle": "Ondas recientes",
+    "sayHello": "Saluda"
+  },
+  "contact": {
+    "metaTitle": "Contacto",
+    "metaDescription": "Contacta con Md. Shiabul Islam para proyectos, colaboraciones o trabajo.",
+    "title": "Hablemos",
+    "titleHighlight": "juntos",
+    "intro": "Cuéntame sobre tu proyecto, idea o pregunta. Leo cada mensaje personalmente.",
+    "emailLabel": "Correo",
+    "locationLabel": "Vivo en",
+    "fields": {
+      "name": "Tu nombre",
+      "email": "Correo electrónico",
+      "message": "Mensaje"
+    },
+    "placeholders": {
+      "name": "Tu nombre",
+      "email": "tu@correo.com",
+      "message": "Cuéntame sobre tu proyecto…"
+    },
+    "errors": {
+      "name": "Escribe tu nombre (de 2 a 100 caracteres).",
+      "email": "Escribe una dirección de correo válida.",
+      "message": "Escribe un mensaje de entre 10 y 3000 caracteres."
+    },
+    "fixErrors": "Revisa los campos marcados.",
+    "success": "¡Gracias! Te responderé en 24 horas.",
+    "failed": "Algo salió mal. Inténtalo de nuevo en un momento.",
+    "rateLimited": "Demasiados mensajes. Espera un minuto e inténtalo de nuevo.",
+    "send": "Enviar mensaje",
+    "sending": "Enviando…",
+    "replyTime": "Suelo responder en 24 horas."
+  },
+  "errors": {
+    "notFoundTitle": "Esta página se fue río abajo",
+    "notFoundBody": "No encontramos lo que buscabas. Prueba con la página de inicio o el blog.",
+    "home": "Volver al inicio",
+    "blog": "Leer el blog",
+    "errorTitle": "Algo salió mal",
+    "errorBody": "No se pudo mostrar la página. Inténtalo de nuevo.",
+    "retry": "Reintentar"
+  }
+}

@@ -1,0 +1,219 @@
+{
+  "meta": {
+    "brand": "Shiabul",
+    "defaultTitle": "Shiabul Islam | 软件工程师（PHP、Python 与 JavaScript）",
+    "description": "Md. Shiabul Islam 的作品集、博客与研究笔记——一位使用 PHP、Python 和 JavaScript 构建可靠 Web 平台的软件工程师。"
+  },
+  "nav": {
+    "primary": "主导航",
+    "tabs": "快捷导航",
+    "home": "首页",
+    "about": "关于",
+    "projects": "项目",
+    "blog": "博客",
+    "research": "研究",
+    "now": "近况",
+    "contact": "联系",
+    "language": "切换语言",
+    "languageLabel": "语言",
+    "chooseLanguage": "选择语言",
+    "close": "关闭",
+    "menu": "菜单",
+    "skip": "跳到主要内容",
+    "downloadCv": "下载简历",
+    "tab": {
+      "home": "首页",
+      "work": "作品",
+      "blog": "博客",
+      "notes": "笔记",
+      "more": "更多"
+    }
+  },
+  "common": {
+    "minRead": "阅读约 {minutes} 分钟",
+    "present": "至今",
+    "empty": "这里还没有长出东西，请稍后再来。",
+    "unavailableTitle": "池塘暂时很安静",
+    "unavailableBody": "内容暂时无法加载，请一分钟后再试。",
+    "pagination": "分页",
+    "previous": "上一页",
+    "next": "下一页",
+    "pageN": "第 {n} 页",
+    "fallbackNotice": "此内容暂无您所用语言的版本，已为您显示英文版。",
+    "breadcrumb": "面包屑导航",
+    "loading": "加载中……"
+  },
+  "status": {
+    "growing": "成长中",
+    "harvested": "已收获",
+    "casting": "撒网中",
+    "caught": "已捕获",
+    "seed": "种子",
+    "castingPlural": "撒网中",
+    "caughtPlural": "已捕获",
+    "seedPlural": "种子"
+  },
+  "footer": {
+    "blurb": "以耐心培育的软件：沉稳、细致，扎根于我成长的乡村。",
+    "navLabel": "页脚导航",
+    "explore": "浏览",
+    "elsewhere": "其他平台",
+    "opensNewTab": "在新标签页打开",
+    "rights": "保留所有权利。"
+  },
+  "home": {
+    "available": "接受新项目",
+    "greeting": "你好，我是 {name}。",
+    "seeWork": "查看我的作品",
+    "readBlog": "阅读博客",
+    "latestWork": "最新作品",
+    "harvest": "收获",
+    "allProjects": "全部 {count} 个项目",
+    "aboutTitle": "关于我",
+    "aboutSub": "来自乡村",
+    "storyLead": "耐心耕耘，",
+    "storyHighlight": "稳稳收获",
+    "moreAbout": "阅读我的完整故事",
+    "basedIn": "常驻",
+    "roots": "根在孟加拉国的一个村庄",
+    "downloadCv": "下载简历",
+    "cvMeta": "PDF 简历",
+    "sayHello": "打个招呼",
+    "replyTime": "通常在 24 小时内回复",
+    "experienceTitle": "工作经历",
+    "experienceSub": "河流之路",
+    "noExperience": "暂无工作经历。",
+    "writingTitle": "最新文章",
+    "writingSub": "河边故事",
+    "allPosts": "全部文章",
+    "researchTitle": "最新研究",
+    "allResearch": "全部研究",
+    "ctaTitle": "一起种点什么吧",
+    "ctaBody": "有平台要搭建，或有系统需要维护？欢迎与我聊聊。",
+    "ctaButton": "联系我"
+  },
+  "about": {
+    "metaTitle": "关于",
+    "metaDescription": "Md. Shiabul Islam 的简历、故事、技能与经历。",
+    "summary": "简介",
+    "story": "来自乡村",
+    "experience": "工作经历",
+    "skills": "技能",
+    "education": "教育背景",
+    "certifications": "证书",
+    "languages": "语言",
+    "testimonials": "他们这样说",
+    "downloadCv": "下载简历",
+    "contact": "联系我"
+  },
+  "projects": {
+    "metaTitle": "项目",
+    "metaDescription": "使用 PHP、Python 和 JavaScript 构建的医院系统、电商平台、会议网站与 Web 产品。",
+    "subtitle": "收获",
+    "intro": "每个项目都是一块田：播种、照料、收获。",
+    "all": "全部",
+    "filterLabel": "按类别筛选项目",
+    "role": "角色",
+    "year": "年份",
+    "stack": "技术栈",
+    "live": "线上",
+    "visit": "访问网站",
+    "opensNewTab": "在新标签页打开",
+    "storyTitle": "这个项目的故事",
+    "step": {
+      "planting": "播种",
+      "tending": "照料",
+      "harvest": "收获"
+    },
+    "gallery": "图集",
+    "relatedPosts": "相关文章",
+    "previewAlt": "{title} 网站预览"
+  },
+  "blog": {
+    "metaTitle": "博客",
+    "metaDescription": "关于 Web 开发、DevOps，以及使用 PHP、Python 和 JavaScript 构建可靠 Web 平台的文章。",
+    "subtitle": "河边故事",
+    "all": "全部",
+    "filterLabel": "按类别筛选文章",
+    "searchLabel": "搜索文章",
+    "searchPlaceholder": "搜索文章…",
+    "search": "搜索",
+    "resultsFor": "“{q}”的搜索结果：{count, plural, other {# 条}}",
+    "noPosts": "没有符合搜索条件的文章。",
+    "featured": "精选"
+  },
+  "research": {
+    "metaTitle": "研究",
+    "metaDescription": "关于性能、SEO、队列与架构的研究笔记——从最初的种子到收获。",
+    "subtitle": "钓鱼笔记",
+    "intro": "耐心的探索：有的想法已撒网，有的已捕获，有的还是种子。",
+    "all": "全部",
+    "filterLabel": "按状态筛选研究",
+    "progress": "进度"
+  },
+  "article": {
+    "progress": "阅读进度",
+    "toc": "本页目录",
+    "languages": "可用语言",
+    "share": "分享",
+    "shareOn": "分享到 {network}",
+    "related": "继续阅读",
+    "copy": "复制",
+    "copied": "已复制",
+    "copyFailed": "失败"
+  },
+  "now": {
+    "metaTitle": "近况",
+    "metaDescription": "我现在正在构建、学习和阅读的内容。",
+    "subtitle": "池塘日记",
+    "updated": "更新于 {date}",
+    "itemsTitle": "此刻",
+    "type": {
+      "building": "正在构建",
+      "learning": "正在学习",
+      "reading": "正在阅读"
+    },
+    "timelineTitle": "近期涟漪",
+    "sayHello": "打个招呼"
+  },
+  "contact": {
+    "metaTitle": "联系",
+    "metaDescription": "就项目、合作或工作机会联系 Md. Shiabul Islam。",
+    "title": "我们来",
+    "titleHighlight": "聊聊",
+    "intro": "请告诉我您的项目、想法或问题。每条消息我都会亲自阅读。",
+    "emailLabel": "邮箱",
+    "locationLabel": "常驻",
+    "fields": {
+      "name": "您的姓名",
+      "email": "电子邮箱",
+      "message": "留言"
+    },
+    "placeholders": {
+      "name": "您的姓名",
+      "email": "you@email.com",
+      "message": "说说您的项目……"
+    },
+    "errors": {
+      "name": "请输入您的姓名（2–100 个字符）。",
+      "email": "请输入有效的电子邮箱地址。",
+      "message": "请填写 10 到 3000 个字符的留言。"
+    },
+    "fixErrors": "请检查标出的字段。",
+    "success": "谢谢！我会在 24 小时内回复。",
+    "failed": "出了点问题，请稍后再试。",
+    "rateLimited": "消息过多，请等待一分钟后再试。",
+    "send": "发送留言",
+    "sending": "发送中……",
+    "replyTime": "通常在 24 小时内回复。"
+  },
+  "errors": {
+    "notFoundTitle": "这个页面顺流而下漂走了",
+    "notFoundBody": "没有找到您要的内容。试试首页或博客吧。",
+    "home": "返回首页",
+    "blog": "阅读博客",
+    "errorTitle": "出了点问题",
+    "errorBody": "页面无法显示，请重试。",
+    "retry": "重试"
+  }
+}
