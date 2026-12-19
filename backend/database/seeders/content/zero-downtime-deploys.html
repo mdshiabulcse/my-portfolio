@@ -1,0 +1,82 @@
+<p>A deploy that takes the site down, even for ten seconds, teaches users to distrust you. The good news: for a typical Laravel app on a single Ubuntu server with Nginx, zero-downtime deploys need nothing more than GitHub Actions, SSH, and a symlink. Here is the setup I use.</p>
+<h2>The release directory layout</h2>
+<p>Instead of deploying into one folder and mutating it in place, every deploy goes into a fresh, timestamped directory. Nginx always serves whatever the <code>current</code> symlink points at.</p>
+<pre><code>/var/www/app
+├── current -&gt; releases/20261210-0930
+├── releases
+│   ├── 20261209-1410
+│   └── 20261210-0930
+└── shared
+    ├── .env
+    └── storage</code></pre>
+<p>Anything that must survive between releases (the <code>.env</code> file, uploaded files, logs) lives in <code>shared/</code> and is symlinked into each release.</p>
+<h2>Build in CI, not on the server</h2>
+<p>Compile and install dependencies on the GitHub runner. The server then only receives finished files, which keeps deploys fast and the server free of build tools.</p>
+<pre><code>name: deploy
+on:
+  push:
+    branches: [main]
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+      - run: composer install --no-dev --optimize-autoloader --no-interaction
+      - name: Upload release
+        env:
+          SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+        run: |
+          mkdir -p ~/.ssh &amp;&amp; echo "$SSH_KEY" &gt; ~/.ssh/id_ed25519 &amp;&amp; chmod 600 ~/.ssh/id_ed25519
+          ssh-keyscan -H ${{ secrets.DEPLOY_HOST }} &gt;&gt; ~/.ssh/known_hosts
+          RELEASE=$(date +%Y%m%d-%H%M)
+          rsync -az --delete --exclude=.git ./ deploy@${{ secrets.DEPLOY_HOST }}:/var/www/app/releases/$RELEASE/
+          ssh deploy@${{ secrets.DEPLOY_HOST }} "/var/www/app/activate.sh $RELEASE"</code></pre>
+<h2>The activation script</h2>
+<p>The script on the server links the shared files, warms the caches, runs migrations, and only then switches the symlink. Until the final step, visitors are still served by the old release.</p>
+<pre><code>#!/usr/bin/env bash
+set -euo pipefail
+APP=/var/www/app
+REL=$APP/releases/$1
+
+ln -sfn $APP/shared/.env $REL/.env
+rm -rf $REL/storage &amp;&amp; ln -sfn $APP/shared/storage $REL/storage
+
+cd $REL
+php artisan migrate --force
+php artisan config:cache
+php artisan route:cache
+php artisan view:cache
+php artisan storage:link
+
+# atomic switch
+ln -sfn $REL $APP/current.tmp &amp;&amp; mv -Tf $APP/current.tmp $APP/current
+
+sudo systemctl reload php8.4-fpm
+php artisan queue:restart
+
+# keep the last five releases
+ls -1dt $APP/releases/* | tail -n +6 | xargs -r rm -rf</code></pre>
+<h3>Why mv -Tf instead of ln -sfn alone</h3>
+<p><code>ln -sfn</code> removes the old link and creates the new one, which leaves a tiny window with no link. Creating a temporary link and renaming it over the old one uses <code>rename(2)</code>, which is atomic.</p>
+<h3>PHP-FPM and OPcache</h3>
+<p>OPcache can keep serving cached files from the old path. Reloading php-fpm after the switch (a graceful reload, not a restart) clears it without dropping in-flight requests. Also set <code>opcache.revalidate_path=1</code> if you notice stale code after a deploy.</p>
+<h2>Migrations: the part that can still bite you</h2>
+<p>The symlink switch is atomic, but the database is shared by the old and new code for a moment. Keep migrations backwards compatible: add columns as nullable, never rename or drop in the same release that stops using them. Do it in two deploys (expand, then contract).</p>
+<h2>Rolling back</h2>
+<p>Rollback is just pointing <code>current</code> back at the previous release and reloading php-fpm. Because old releases are kept, it takes seconds.</p>
+<pre><code>ln -sfn /var/www/app/releases/20261209-1410 /var/www/app/current.tmp
+mv -Tf /var/www/app/current.tmp /var/www/app/current
+sudo systemctl reload php8.4-fpm</code></pre>
+<h2>Checklist</h2>
+<ul>
+<li>Build dependencies on the CI runner, deploy finished files.</li>
+<li>One directory per release, shared state in <code>shared/</code>.</li>
+<li>Switch the symlink atomically, then reload php-fpm and restart queue workers.</li>
+<li>Keep migrations backwards compatible.</li>
+<li>Keep a few old releases for instant rollback.</li>
+</ul>
+<p>This is not as fancy as Kubernetes, but for a single VPS it is simple, fast, and has served me well in production.</p>

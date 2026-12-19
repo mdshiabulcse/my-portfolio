@@ -1,0 +1,76 @@
+<p>A small VPS (1 to 2 vCPUs, 1 to 2 GB RAM) can serve a surprising amount of Laravel traffic, but the default Nginx and PHP-FPM settings are not tuned for it. These are the changes that made the biggest difference for me, in the order I apply them.</p>
+<h2>Start with the basics in the server block</h2>
+<p>Point the root at <code>public/</code>, send everything else to <code>index.php</code>, and block access to dotfiles.</p>
+<pre><code>server {
+    listen 80;
+    server_name example.com;
+    root /var/www/app/current/public;
+    index index.php;
+
+    location / {
+        try_files $uri $uri/ /index.php?$query_string;
+    }
+
+    location ~ \.php$ {
+        include snippets/fastcgi-php.conf;
+        fastcgi_pass unix:/run/php/php8.4-fpm.sock;
+        fastcgi_read_timeout 60s;
+    }
+
+    location ~ /\.(?!well-known) {
+        deny all;
+    }
+}</code></pre>
+<h2>Worker processes and connections</h2>
+<p>In <code>nginx.conf</code>, let Nginx match the CPU count and raise the connection limit a little.</p>
+<pre><code>worker_processes auto;
+events {
+    worker_connections 1024;
+}</code></pre>
+<h2>Compression and static assets</h2>
+<p>Gzip is cheap and shrinks HTML, CSS, JS and JSON considerably. Static files should be cached by the browser for a long time, since Vite fingerprints the file names.</p>
+<pre><code>gzip on;
+gzip_comp_level 5;
+gzip_min_length 256;
+gzip_types text/plain text/css application/json application/javascript image/svg+xml;
+
+location ~* \.(?:css|js|woff2|png|jpg|jpeg|webp|svg|ico)$ {
+    expires 30d;
+    add_header Cache-Control "public, immutable";
+    access_log off;
+}</code></pre>
+<h2>PHP-FPM: size the pool to your RAM</h2>
+<p>This is where small servers usually go wrong. Each PHP-FPM worker uses memory, so too many workers means swapping, and swapping means a very slow site. Measure the real size of a worker first:</p>
+<pre><code>ps --no-headers -o rss -C php-fpm8.4 | awk '{ sum+=$1 } END { print sum/NR/1024 " MB average" }'</code></pre>
+<p>If a worker averages 40 MB and you can spare 600 MB for PHP, then roughly 15 workers is the ceiling. A reasonable pool for that case:</p>
+<pre><code>pm = dynamic
+pm.max_children = 12
+pm.start_servers = 3
+pm.min_spare_servers = 2
+pm.max_spare_servers = 5
+pm.max_requests = 500</code></pre>
+<p><code>pm.max_requests</code> recycles workers periodically, which protects you against slow memory leaks in long-running processes.</p>
+<h3>OPcache</h3>
+<p>OPcache is the single biggest PHP performance win. For production, with deploys that reload php-fpm, you can disable timestamp checks:</p>
+<pre><code>opcache.enable=1
+opcache.memory_consumption=128
+opcache.max_accelerated_files=20000
+opcache.validate_timestamps=0</code></pre>
+<p>Remember to reload php-fpm after every deploy when timestamps validation is off.</p>
+<h2>Laravel-side optimisations</h2>
+<p>Cache the framework bootstrapping work on each deploy:</p>
+<pre><code>php artisan config:cache
+php artisan route:cache
+php artisan view:cache
+php artisan event:cache</code></pre>
+<p>Move slow work (mail, report generation, webhooks) to a queue worker managed by systemd or Supervisor, so web workers return quickly.</p>
+<h2>Protect the server from abuse</h2>
+<p>A few lines of rate limiting keep a single noisy client from using all your workers:</p>
+<pre><code>limit_req_zone $binary_remote_addr zone=api:10m rate=10r/s;
+
+location /api/ {
+    limit_req zone=api burst=20 nodelay;
+    try_files $uri /index.php?$query_string;
+}</code></pre>
+<h2>Verify, do not guess</h2>
+<p>Run <code>nginx -t</code> before every reload, then compare before and after with a simple load tool such as <code>ab</code> or <code>wrk</code>, and watch <code>free -m</code> while it runs. If swap use goes up, lower <code>pm.max_children</code>. Tuning without measuring is just superstition.</p>

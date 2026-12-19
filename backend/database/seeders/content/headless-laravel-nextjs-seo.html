@@ -1,0 +1,32 @@
+<p>Splitting a site into a Laravel API and a Next.js frontend is attractive: a mature admin and data layer on one side, a fast React frontend on the other. But a headless setup can quietly hurt SEO and caching if you are not careful. These are the lessons from building this portfolio that way.</p>
+<h2>Render on the server, always</h2>
+<p>Search engines can execute JavaScript, but they do it late and unreliably. Use the Next.js App Router with server components so the full HTML, including headings, text, and structured data, arrives in the first response. The frontend fetches from Laravel on the server, so visitors never wait on an API request from the browser.</p>
+<h2>Let the API own the content, and the frontend own the URLs</h2>
+<p>The API returns slugs and localized fields; the frontend decides routes such as <code>/en/blog/my-post</code>. Metadata, canonical URLs, and <code>hreflang</code> alternates are generated in the frontend, using the list of available locales that the API returns for every item.</p>
+<h3>Multilingual content and fallbacks</h3>
+<p>If a translation does not exist, serving English text under a Bengali URL creates duplicate content. My API therefore returns a locale list and an <code>is_fallback</code> flag. The frontend shows a notice and sets <code>noindex</code> on fallback pages, and only lists real translations as alternates.</p>
+<pre><code>{
+  "slug": "zero-downtime-deploys",
+  "title": "Zero-downtime deploys",
+  "locales": ["en", "bn"],
+  "is_fallback": false
+}</code></pre>
+<h2>Caching: two layers, one invalidation path</h2>
+<p>The Laravel API sends <code>Cache-Control: public, max-age=60</code> so any CDN or proxy can absorb bursts. The Next.js side uses its data cache with tags, so pages are static until something changes:</p>
+<pre><code>const res = await fetch(`${API}/posts/${slug}?locale=${locale}`, {
+  next: { tags: ['posts', `post:${slug}`] },
+});</code></pre>
+<p>When the owner saves a post in the admin panel, a Laravel model observer dispatches a queued job that calls a secured route in Next.js with the affected tags. That route calls <code>revalidateTag</code>, and the next visitor gets fresh content, with no full rebuild.</p>
+<h3>Make invalidation safe</h3>
+<ul>
+<li>Authenticate the webhook with a shared secret in the <code>Authorization</code> header.</li>
+<li>Use a short timeout and never let a failed webhook break the admin save. Log a warning instead.</li>
+<li>Invalidate related tags too: a post change also affects the list, categories, and the sitemap.</li>
+</ul>
+<h2>Sitemaps and structured data</h2>
+<p>The frontend builds <code>sitemap.xml</code> from a small API endpoint that lists every public item with its locales and last update time. Add <code>lastmod</code> from <code>updated_at</code>, and emit alternate language links for every real translation.</p>
+<h2>Content safety</h2>
+<p>Rich text from the admin is HTML. Sanitize it on the way out of the API, with an allow-list of tags and attributes, so the frontend can render it with <code>dangerouslySetInnerHTML</code> without trusting the editor blindly. Add ids to headings server-side and return a table of contents, so the frontend does not need to parse HTML.</p>
+<h2>What I would do again, and what I would change</h2>
+<p>Again: tag-based revalidation, locale-aware responses, and a tiny, stable API contract written before either side was built. Different next time: I would add a preview mode for drafts earlier, since editors want to see content before publishing.</p>
+<p>Headless is worth it when you need both a strong editing experience and a fast, search-friendly frontend. Just treat caching, locales and sanitizing as part of the API design, not as afterthoughts.</p>
