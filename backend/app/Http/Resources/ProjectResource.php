@@ -5,6 +5,7 @@ namespace App\Http\Resources;
 use App\Support\HtmlProcessor;
 use App\Support\Locales;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 
 class ProjectResource extends ProjectSummaryResource
 {
@@ -28,6 +29,10 @@ class ProjectResource extends ProjectSummaryResource
                 fn ($path) => Storage::disk('public')->url($path),
                 $this->gallery ?? []
             )),
+            'seo' => $this->resource->seoArray(
+                $this->t('title'),
+                $this->t('summary') ?: Str::limit(trim(strip_tags((string) $body)), 160),
+            ),
             'related_posts' => PostSummaryResource::collection($this->relatedPosts),
         ];
     }

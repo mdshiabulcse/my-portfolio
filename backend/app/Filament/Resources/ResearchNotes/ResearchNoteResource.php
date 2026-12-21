@@ -6,6 +6,7 @@ use App\Filament\Resources\ResearchNotes\Pages\CreateResearchNote;
 use App\Filament\Resources\ResearchNotes\Pages\EditResearchNote;
 use App\Filament\Resources\ResearchNotes\Pages\ListResearchNotes;
 use App\Filament\Support\LocaleTabs;
+use App\Filament\Support\SeoFields;
 use App\Models\ResearchNote;
 use BackedEnum;
 use Filament\Actions\BulkActionGroup;
@@ -58,6 +59,7 @@ class ResearchNoteResource extends Resource
             Section::make('Body')->schema([
                 LocaleTabs::rich('body', 'Body'),
             ]),
+            SeoFields::section(),
         ]);
     }
 

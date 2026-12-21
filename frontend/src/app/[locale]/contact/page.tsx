@@ -6,14 +6,14 @@ import { JsonLd } from "@/components/ui/JsonLd";
 import { PageContainer } from "@/components/ui/PageContainer";
 import type { Locale } from "@/i18n/routing";
 import { getProfile, safe } from "@/lib/api";
-import { breadcrumbLd, buildMetadata } from "@/lib/seo";
+import { breadcrumbLd, buildPageMetadata } from "@/lib/seo";
 
 export const revalidate = 60;
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/contact">): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "contact" });
-  return buildMetadata({ locale: locale as Locale, path: "contact", title: t("metaTitle"), description: t("metaDescription") });
+  return buildPageMetadata("contact", { locale: locale as Locale, path: "contact", title: t("metaTitle"), description: t("metaDescription") });
 }
 
 export default async function ContactPage({ params }: PageProps<"/[locale]/contact">) {

@@ -9,7 +9,7 @@ import { LinkButton } from "@/components/ui/Button";
 import type { Locale } from "@/i18n/routing";
 import { getNow, safe } from "@/lib/api";
 import { formatDate } from "@/lib/format";
-import { breadcrumbLd, buildMetadata } from "@/lib/seo";
+import { breadcrumbLd, buildPageMetadata } from "@/lib/seo";
 import type { NowData } from "@/lib/types";
 
 export const revalidate = 60;
@@ -17,7 +17,7 @@ export const revalidate = 60;
 export async function generateMetadata({ params }: PageProps<"/[locale]/now">): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "now" });
-  return buildMetadata({ locale: locale as Locale, path: "now", title: t("metaTitle"), description: t("metaDescription") });
+  return buildPageMetadata("now", { locale: locale as Locale, path: "now", title: t("metaTitle"), description: t("metaDescription") });
 }
 
 const TONES: Record<NowData["items"][number]["type"], string> = {

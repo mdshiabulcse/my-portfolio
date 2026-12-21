@@ -10,7 +10,7 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import type { Locale } from "@/i18n/routing";
 import { getCategories, getPosts, safe } from "@/lib/api";
 import { clampPage, firstParam } from "@/lib/format";
-import { breadcrumbLd, buildMetadata } from "@/lib/seo";
+import { breadcrumbLd, buildPageMetadata } from "@/lib/seo";
 
 export const revalidate = 60;
 
@@ -19,7 +19,7 @@ export async function generateMetadata({ params, searchParams }: PageProps<"/[lo
   const query = await searchParams;
   const t = await getTranslations({ locale, namespace: "blog" });
   const filtered = Boolean(firstParam(query.q) || firstParam(query.category) || firstParam(query.page));
-  return buildMetadata({
+  return buildPageMetadata("blog", {
     locale: locale as Locale,
     path: "blog",
     title: t("metaTitle"),

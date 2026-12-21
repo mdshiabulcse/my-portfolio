@@ -10,7 +10,7 @@ import { PageContainer } from "@/components/ui/PageContainer";
 import { Prose } from "@/components/ui/Prose";
 import type { Locale } from "@/i18n/routing";
 import { getProfile, safe } from "@/lib/api";
-import { breadcrumbLd, buildMetadata } from "@/lib/seo";
+import { breadcrumbLd, buildPageMetadata } from "@/lib/seo";
 import { SITE_URL, absoluteUrl } from "@/lib/site";
 
 export const revalidate = 60;
@@ -19,11 +19,11 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/about">)
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "about" });
   const profile = await safe(getProfile(locale), null);
-  return buildMetadata({
+  return buildPageMetadata("about", {
     locale: locale as Locale,
     path: "about",
     title: t("metaTitle"),
-    description: profile?.summary.slice(0, 160) ?? t("metaDescription"),
+    description: t("metaDescription"),
     locales: profile?.locales,
     noindex: profile?.is_fallback,
     type: "profile",

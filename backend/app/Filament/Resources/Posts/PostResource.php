@@ -6,6 +6,7 @@ use App\Filament\Resources\Posts\Pages\CreatePost;
 use App\Filament\Resources\Posts\Pages\EditPost;
 use App\Filament\Resources\Posts\Pages\ListPosts;
 use App\Filament\Support\LocaleTabs;
+use App\Filament\Support\SeoFields;
 use App\Models\Post;
 use BackedEnum;
 use Filament\Actions\BulkActionGroup;
@@ -61,6 +62,7 @@ class PostResource extends Resource
             Section::make('Body')->schema([
                 LocaleTabs::rich('body', 'Body'),
             ]),
+            SeoFields::section(),
         ]);
     }
 

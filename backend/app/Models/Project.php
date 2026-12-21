@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\HasSeo;
 use App\Models\Concerns\HasSlug;
 use App\Models\Concerns\HasTranslations;
 use App\Models\Concerns\Publishable;
@@ -15,7 +16,7 @@ use Illuminate\Support\Facades\Storage;
 
 class Project extends Model
 {
-    use HasFactory, HasSlug, HasTranslations, Publishable, RevalidatesFrontend;
+    use HasFactory, HasSeo, HasSlug, HasTranslations, Publishable, RevalidatesFrontend;
 
     public const STATUSES = ['growing' => 'Growing', 'harvested' => 'Harvested'];
 
@@ -23,7 +24,7 @@ class Project extends Model
 
     protected $guarded = [];
 
-    protected array $translatable = ['title', 'summary', 'role', 'steps', 'metrics', 'body'];
+    protected array $translatable = ['title', 'summary', 'role', 'steps', 'metrics', 'body', 'seo_title', 'seo_description'];
 
     protected array $localeKeys = ['title'];
 

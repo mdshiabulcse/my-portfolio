@@ -14,9 +14,10 @@ import { Prose } from "@/components/ui/Prose";
 import type { Locale } from "@/i18n/routing";
 import { getPost, safeDetail } from "@/lib/api";
 import { formatDate } from "@/lib/format";
-import { breadcrumbLd, buildMetadata } from "@/lib/seo";
+import { applyDetailSeo, breadcrumbLd, buildMetadata } from "@/lib/seo";
 import { ApiUnavailable } from "@/components/ui/EmptyState";
-import { SITE_NAME, SITE_URL, absoluteUrl } from "@/lib/site";
+import { SITE_URL, absoluteUrl } from "@/lib/site";
+import { getSiteName } from "@/lib/site-name";
 
 export const revalidate = 60;
 export const generateStaticParams = () => [];
@@ -25,15 +26,17 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/blog/[sl
   const { locale, slug } = await params;
   const post = await safeDetail(getPost(locale, slug));
   if (!post) return {};
+  const seo = applyDetailSeo(post.seo, { title: post.title, description: post.excerpt, cover: post.cover_url });
   return buildMetadata({
     locale: locale as Locale,
     path: `blog/${slug}`,
-    title: post.seo.title ?? post.title,
-    description: post.seo.description ?? post.excerpt,
+    title: seo.title,
+    description: seo.description,
     locales: post.locales,
-    noindex: post.is_fallback,
+    noindex: seo.noindex || post.is_fallback,
     type: "article",
-    image: post.cover_url,
+    image: seo.image,
+    seoImage: seo.seoImage,
     publishedTime: post.published_at,
     modifiedTime: post.updated_at,
   });
@@ -49,23 +52,25 @@ export default async function PostPage({ params }: PageProps<"/[locale]/blog/[sl
     getTranslations({ locale, namespace: "nav" }),
   ]);
   if (!post) return <ApiUnavailable />;
+  const siteName = await getSiteName(locale);
   const loc = locale as Locale;
   const url = absoluteUrl(loc, `blog/${slug}`);
+  const seo = applyDetailSeo(post.seo, { title: post.title, description: post.excerpt, cover: post.cover_url });
 
   const jsonLd = [
     {
       "@context": "https://schema.org",
       "@type": "BlogPosting",
       headline: post.title,
-      description: post.seo.description ?? post.excerpt,
+      description: seo.description,
       datePublished: post.published_at,
       dateModified: post.updated_at,
       inLanguage: locale,
       mainEntityOfPage: url,
-      image: post.cover_url ?? `${SITE_URL}/${locale}/opengraph-image`,
+      image: seo.seoImage ?? post.cover_url ?? `${SITE_URL}/${locale}/opengraph-image`,
       articleSection: post.category?.name,
       author: { "@type": "Person", name: post.author.name },
-      publisher: { "@type": "Person", name: SITE_NAME },
+      publisher: { "@type": "Person", name: siteName },
     },
     breadcrumbLd(loc, [
       { name: nav("home"), path: "" },

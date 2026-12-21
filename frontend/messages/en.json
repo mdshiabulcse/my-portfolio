@@ -2,7 +2,10 @@
   "meta": {
     "brand": "Shiabul",
     "defaultTitle": "Shiabul Islam | Software Engineer (PHP, Python & JavaScript)",
-    "description": "Portfolio, blog and research journal of Md. Shiabul Islam — a software engineer working across PHP, Python and JavaScript who grows reliable web platforms."
+    "description": "Portfolio, blog and research journal of Md. Shiabul Islam — a software engineer working across PHP, Python and JavaScript who grows reliable web platforms.",
+    "ogLineOne": "From the village",
+    "ogLineTwo": "to the web",
+    "ogTagline": "Software Engineer · PHP, Python & JavaScript"
   },
   "nav": {
     "primary": "Main navigation",
@@ -215,5 +218,13 @@
     "errorTitle": "Something went wrong",
     "errorBody": "The page could not be displayed. Please try again.",
     "retry": "Try again"
+  },
+  "consent": {
+    "title": "Cookies and analytics",
+    "body": "I'd like to use cookies to measure visits and the reach of my ads. Nothing is loaded unless you accept. You can change your mind at any time.",
+    "accept": "Accept",
+    "decline": "Decline",
+    "settings": "Cookie settings",
+    "regionLabel": "Cookie consent"
   }
 }

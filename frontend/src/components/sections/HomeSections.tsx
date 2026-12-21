@@ -16,7 +16,7 @@ export function LatestWork({ projects, total }: { projects: ProjectSummary[]; to
     <section aria-labelledby="latest-work-title" className="mx-auto mt-14 max-w-6xl px-4 md:px-9">
       <SectionHeading id="latest-work-title" title={t("latestWork")} subtitle={t("harvest")} />
       <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {projects.slice(0, 3).map((p, i) => (
+        {projects.map((p, i) => (
           <li key={p.slug}>
             <ProjectCard project={p} compact priority={i === 0} />
           </li>
@@ -180,7 +180,7 @@ export function LatestJournal({ posts, research }: { posts: PostSummary[]; resea
             }
           />
           <ul className="grid gap-2.5">
-            {posts.slice(0, 3).map((p) => (
+            {posts.map((p) => (
               <li key={p.slug}>
                 <PostCard post={p} variant="row" />
               </li>
@@ -201,7 +201,7 @@ export function LatestJournal({ posts, research }: { posts: PostSummary[]; resea
             }
           />
           <ul className="grid gap-2.5">
-            {research.slice(0, 3).map((n) => (
+            {research.map((n) => (
               <li key={n.slug}>
                 <ResearchCard item={n} compact />
               </li>
@@ -216,19 +216,27 @@ export function LatestJournal({ posts, research }: { posts: PostSummary[]; resea
 export function ExperienceAndWords({
   experiences,
   testimonials,
+  showExperience = true,
+  showTestimonials = true,
 }: {
   experiences: Experience[];
   testimonials: Testimonial[];
+  showExperience?: boolean;
+  showTestimonials?: boolean;
 }) {
   const t = useTranslations("home");
   const about = useTranslations("about");
+  const words = showTestimonials && testimonials.length > 0;
+  if (!showExperience && !words) return null;
   return (
-    <div className={`mx-auto mt-14 grid max-w-6xl gap-10 px-4 md:px-9 ${testimonials.length > 0 ? "md:grid-cols-2" : ""}`}>
-      <section aria-labelledby="exp-title">
-        <SectionHeading id="exp-title" title={t("experienceTitle")} subtitle={t("experienceSub")} />
-        <ExperienceTimeline items={experiences} limit={3} />
-      </section>
-      {testimonials.length > 0 && (
+    <div className={`mx-auto mt-14 grid max-w-6xl gap-10 px-4 md:px-9 ${showExperience && words ? "md:grid-cols-2" : ""}`}>
+      {showExperience && (
+        <section aria-labelledby="exp-title">
+          <SectionHeading id="exp-title" title={t("experienceTitle")} subtitle={t("experienceSub")} />
+          <ExperienceTimeline items={experiences} limit={3} />
+        </section>
+      )}
+      {words && (
         <section aria-labelledby="words-title">
           <SectionHeading id="words-title" title={about("testimonials")} />
           <ul className="grid gap-3">

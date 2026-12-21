@@ -18,6 +18,7 @@ class PostSummaryResource extends BaseResource
             'scene' => $this->scene,
             'cover_url' => $this->coverUrl(),
             'featured' => (bool) $this->featured,
+            'noindex' => (bool) $this->seo_noindex,
             ...$this->localeMeta(),
             'updated_at' => $this->iso($this->updated_at),
         ];

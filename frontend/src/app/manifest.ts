@@ -1,10 +1,14 @@
 import type { MetadataRoute } from "next";
+import { getTranslations } from "next-intl/server";
+import { getProfile, safe } from "@/lib/api";
+import { SITE_NAME } from "@/lib/site";
 
-export default function manifest(): MetadataRoute.Manifest {
+export default async function manifest(): Promise<MetadataRoute.Manifest> {
+  const [t, profile] = await Promise.all([getTranslations({ locale: "en", namespace: "meta" }), safe(getProfile("en"), null)]);
   return {
-    name: "Shiabul Islam — Software Engineer",
-    short_name: "Shiabul",
-    description: "Portfolio, blog and research journal of Md. Shiabul Islam.",
+    name: profile ? `${profile.name} — ${profile.headline}` : t("defaultTitle"),
+    short_name: t("brand") || SITE_NAME,
+    description: t("description"),
     start_url: "/en",
     display: "standalone",
     background_color: "#F4F1DE",

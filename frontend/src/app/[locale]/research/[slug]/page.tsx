@@ -11,9 +11,10 @@ import { ResearchStatusBadge } from "@/components/ui/StatusBadge";
 import type { Locale } from "@/i18n/routing";
 import { getResearch, safeDetail } from "@/lib/api";
 import { formatDate } from "@/lib/format";
-import { breadcrumbLd, buildMetadata } from "@/lib/seo";
+import { applyDetailSeo, breadcrumbLd, buildMetadata } from "@/lib/seo";
 import { ApiUnavailable } from "@/components/ui/EmptyState";
-import { SITE_NAME, absoluteUrl } from "@/lib/site";
+import { SITE_URL, absoluteUrl } from "@/lib/site";
+import { getSiteName } from "@/lib/site-name";
 
 export const revalidate = 60;
 export const generateStaticParams = () => [];
@@ -22,14 +23,16 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/research
   const { locale, slug } = await params;
   const note = await safeDetail(getResearch(locale, slug));
   if (!note) return {};
+  const seo = applyDetailSeo(note.seo, { title: note.title, description: note.summary });
   return buildMetadata({
     locale: locale as Locale,
     path: `research/${slug}`,
-    title: note.seo.title ?? note.title,
-    description: note.seo.description ?? note.summary,
+    title: seo.title,
+    description: seo.description,
     locales: note.locales,
-    noindex: note.is_fallback,
+    noindex: seo.noindex || note.is_fallback,
     type: "article",
+    seoImage: seo.seoImage,
     publishedTime: note.published_at,
     modifiedTime: note.updated_at,
   });
@@ -44,21 +47,24 @@ export default async function ResearchNotePage({ params }: PageProps<"/[locale]/
     getTranslations({ locale, namespace: "nav" }),
   ]);
   if (!note) return <ApiUnavailable />;
+  const siteName = await getSiteName(locale);
   const loc = locale as Locale;
   const url = absoluteUrl(loc, `research/${slug}`);
+  const seo = applyDetailSeo(note.seo, { title: note.title, description: note.summary });
 
   const jsonLd = [
     {
       "@context": "https://schema.org",
       "@type": "TechArticle",
       headline: note.title,
-      description: note.seo.description ?? note.summary,
+      description: seo.description,
+      image: seo.seoImage ?? `${SITE_URL}/${locale}/opengraph-image`,
       datePublished: note.published_at,
       dateModified: note.updated_at,
       inLanguage: locale,
       mainEntityOfPage: url,
       keywords: note.tags.join(", "),
-      author: { "@type": "Person", name: SITE_NAME },
+      author: { "@type": "Person", name: siteName },
     },
     breadcrumbLd(loc, [
       { name: nav("home"), path: "" },

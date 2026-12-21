@@ -54,6 +54,38 @@ Saving any content dispatches a cache revalidation to the frontend (failures are
 Seeded content (profile story, three blog posts, research notes, timeline) is **sample copy** - edit it in the admin.
 Seeders are idempotent and never overwrite existing rows.
 
+## SEO (page-wise)
+
+- **Posts, Research notes, Projects**: each edit form has a collapsible **SEO** section (SEO title max 70, description max 170 per language, social image 1200x630, "noindex" toggle). Empty = automatic (the content's own title and excerpt/summary). Returned as `seo` by the detail endpoints.
+- **Static pages** (home, about, projects, blog, research, now, contact): **Website -> Page SEO** (edit-only list of the 7 pages, seeded by the migration). Served by `GET /api/v1/seo?locale=xx`, only pages with something filled in that language; revalidation tag `seo`.
+- Contract: `docs/API.md` (`GET /seo`, "Detail-page `seo` object").
+
+## Website texts and site settings
+
+Everything the public site shows is editable in the admin, group **Website**.
+
+- **Website texts** (`/admin/site-texts`): every interface string of the Next.js site, per language. The English
+  default is shown for each key; an empty field means "use the default". Overrides must keep the same `{placeholders}`
+  as the default (validated on save). Strings using ICU plural/select syntax are locked. "Reset to default" removes
+  the overrides of a text (also available as a bulk action). Public API: `GET /api/v1/texts?locale=xx`
+  (only overrides of exactly that locale; tag `texts`).
+- **Site settings** (`/admin/site-settings`, singleton): hero illustration and, for the home page, which sections show
+  and how many items the lists show (1-6), plus **Tracking & analytics**: Google tag ID (G-/GTM-/AW-), Meta Pixel ID and a consent toggle (default on).
+  Ids are strictly validated (`App\Support\TrackingIds`) and invalid stored values are served as `null`.
+  Public API: `GET /api/v1/settings` (tag `settings`).
+
+```bash
+php artisan site-texts:import [--path=/path/to/frontend/messages] [--force]
+```
+
+Reads `{en,bn,fr,es,zh,ja}.json` (default path `config('portfolio.messages_path')`, env `MESSAGES_PATH`, default
+`../frontend/messages`), flattens them to dotted keys and upserts `site_texts`. It always refreshes the defaults, never
+touches admin overrides (unless `--force`, which clears them), deletes vanished keys only when they have no override,
+and is idempotent. `db:seed` runs it when the messages directory exists.
+
+**Deployment:** after any deploy that adds or changes UI strings in the frontend, run
+`php artisan site-texts:import --path=/path/to/frontend/messages` so the admin lists the new keys.
+
 ## API quick reference (prefix `/api/v1`, `?locale=` or `X-Locale`)
 
 `GET /health`, `/profile`, `/projects[?featured=1&category=&limit=]`, `/projects/{slug}`, `/categories[?type=post|project]`,

@@ -110,9 +110,12 @@ export interface PostSummary extends Localized {
   scene: SceneValue | null;
   cover_url: string | null;
   featured: boolean;
+  /** Admin SEO flag: such posts are left out of feeds (and the sitemap). */
+  noindex?: boolean;
 }
 
 export interface Project extends ProjectSummary {
+  seo?: DetailSeo;
   role: string | null;
   live_url: string | null;
   steps: { problem: string; approach: string; result: string };
@@ -128,10 +131,27 @@ export interface TocItem {
   level: number;
 }
 
+/** Detail-page SEO (docs/API.md). `image_url`/`noindex` may be absent on an older backend. */
+export interface DetailSeo {
+  title?: string | null;
+  description?: string | null;
+  image_url?: string | null;
+  noindex?: boolean;
+}
+
+export type PageKey = "home" | "about" | "projects" | "blog" | "research" | "now" | "contact";
+
+export interface PageSeo {
+  title?: string | null;
+  description?: string | null;
+  image_url?: string | null;
+  noindex?: boolean;
+}
+
 export interface Post extends PostSummary {
   body_html: string;
   toc: TocItem[];
-  seo: { title: string | null; description: string | null };
+  seo: DetailSeo;
   author: { name: string };
   related: PostSummary[];
 }
@@ -151,7 +171,7 @@ export interface ResearchSummary extends Localized {
 export interface Research extends ResearchSummary {
   body_html: string;
   toc: TocItem[];
-  seo: { title: string | null; description: string | null };
+  seo: DetailSeo;
 }
 
 export interface NowData {
@@ -186,3 +206,5 @@ export interface ContactPayload {
   message: string;
   website: string;
 }
+
+export type { HeroScene, SiteSettings } from "./settings";

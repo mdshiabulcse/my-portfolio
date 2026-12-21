@@ -3,6 +3,7 @@
 namespace Database\Seeders;
 
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Artisan;
 
 /**
  * All seeders are idempotent: existing rows (matched by slug / natural key) are left untouched,
@@ -26,5 +27,9 @@ class DatabaseSeeder extends Seeder
             ResearchSeeder::class,
             NowSeeder::class,
         ]);
+
+        if (is_dir((string) config('portfolio.messages_path'))) {
+            Artisan::call('site-texts:import');
+        }
     }
 }

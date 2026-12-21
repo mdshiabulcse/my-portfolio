@@ -3,6 +3,8 @@ import type {
   Category,
   ContactPayload,
   NowData,
+  PageKey,
+  PageSeo,
   Paginated,
   PostSummary,
   Post,
@@ -14,6 +16,7 @@ import type {
   ResearchSummary,
   SitemapEntry,
 } from "./types";
+import { DEFAULT_SETTINGS, normalizeSettings, type SiteSettings } from "./settings";
 
 export const API_URL = (process.env.API_URL ?? "http://127.0.0.1:8000/api/v1").replace(/\/+$/, "");
 const REVALIDATE_SECONDS = 60;
@@ -97,6 +100,36 @@ export async function safe<T>(promise: Promise<T>, fallback: T): Promise<T> {
 
 export const getProfile = (locale: string) =>
   request<Profile>("/profile", { locale }, ["profile"]).then((r) => r.data);
+
+/** Admin text overrides for one locale. Never throws: an unreachable or older API simply means no overrides. */
+export async function getTexts(locale: string): Promise<Record<string, string>> {
+  try {
+    const { data } = await request<Record<string, unknown>>("/texts", { locale }, ["texts"]);
+    if (!data || typeof data !== "object" || Array.isArray(data)) return {};
+    return Object.fromEntries(Object.entries(data).filter((entry): entry is [string, string] => typeof entry[1] === "string"));
+  } catch {
+    return {};
+  }
+}
+
+/** Home-page settings from the admin. Never throws: falls back to the defaults (everything shown). */
+export async function getSettings(): Promise<SiteSettings> {
+  try {
+    return normalizeSettings((await request<unknown>("/settings", {}, ["settings"])).data);
+  } catch {
+    return DEFAULT_SETTINGS;
+  }
+}
+
+/** Admin-managed SEO of the static pages for a locale. Never throws: `{}` means "use the defaults". */
+export async function getSeoPages(locale: string): Promise<Partial<Record<PageKey, PageSeo>>> {
+  try {
+    const data = (await request<unknown>("/seo", { locale }, ["seo"])).data;
+    return data && typeof data === "object" && !Array.isArray(data) ? (data as Partial<Record<PageKey, PageSeo>>) : {};
+  } catch {
+    return {};
+  }
+}
 
 export const getProjects = (locale: string, opts: { featured?: boolean; category?: string; limit?: number } = {}) =>
   request<ProjectSummary[]>("/projects", { locale, ...opts }, ["projects"]).then((r) => r.data);

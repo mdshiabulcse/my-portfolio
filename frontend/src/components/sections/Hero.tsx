@@ -3,9 +3,9 @@ import { Scene } from "@/components/scenes/Scene";
 import { Avatar } from "@/components/ui/Avatar";
 import { LinkButton } from "@/components/ui/Button";
 import { splitTagline } from "@/lib/format";
-import type { Profile } from "@/lib/types";
+import type { HeroScene, Profile } from "@/lib/types";
 
-export function Hero({ profile }: { profile: Profile }) {
+export function Hero({ profile, scene = "land" }: { profile: Profile; scene?: HeroScene }) {
   const t = useTranslations("home");
   const brand = useTranslations("meta")("brand");
   const { lead, highlight } = splitTagline(profile.tagline);
@@ -43,7 +43,7 @@ export function Hero({ profile }: { profile: Profile }) {
         </div>
         <div className="relative order-1 mb-6 md:order-2 md:mb-0 md:self-start md:w-[470px] md:flex-none lg:w-[520px]">
           <Scene
-            name="land"
+            name={scene}
             className="h-[150px] rounded-[26px_26px_26px_8px] shadow-[0_24px_40px_-26px_rgba(27,38,33,0.6)] md:h-[250px] md:rounded-[40px_40px_40px_10px]"
           />
           <Avatar

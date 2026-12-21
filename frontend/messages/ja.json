@@ -2,7 +2,10 @@
   "meta": {
     "brand": "Shiabul",
     "defaultTitle": "Shiabul Islam | ソフトウェアエンジニア（PHP・Python・JavaScript）",
-    "description": "Md. Shiabul Islam のポートフォリオ、ブログ、リサーチノート。PHP・Python・JavaScript を使い、信頼できる Web プラットフォームを育てるソフトウェアエンジニアです。"
+    "description": "Md. Shiabul Islam のポートフォリオ、ブログ、リサーチノート。PHP・Python・JavaScript を使い、信頼できる Web プラットフォームを育てるソフトウェアエンジニアです。",
+    "ogLineOne": "村から",
+    "ogLineTwo": "ウェブへ",
+    "ogTagline": "ソフトウェアエンジニア · PHP・Python・JavaScript"
   },
   "nav": {
     "primary": "メインナビゲーション",
@@ -144,7 +147,7 @@
   },
   "research": {
     "metaTitle": "リサーチ",
-    "metaDescription": "パフォーマンス、SEO、キュー、アーキテクチャに関するリサーチノート。最初の種から釣果まで。",
+    "metaDescription": "パフォーマンス、SEO、キュー、アーキテクチャに関するリサーチノート。最初の種から釣果まで、試したことと学んだことを記録しています。",
     "subtitle": "釣りのノート",
     "intro": "辛抱強い探究。投げ入れたアイデア、釣り上げたもの、まだ種のままのもの。",
     "all": "すべて",
@@ -164,7 +167,7 @@
   },
   "now": {
     "metaTitle": "今",
-    "metaDescription": "いま作っているもの、学んでいること、読んでいる本。",
+    "metaDescription": "いま取り組んでいるプロジェクト、学んでいること、読んでいる本、そして最近の仕事のタイムラインをまとめています。",
     "subtitle": "池の日記",
     "updated": "{date} 更新",
     "itemsTitle": "いま",
@@ -178,7 +181,7 @@
   },
   "contact": {
     "metaTitle": "お問い合わせ",
-    "metaDescription": "プロジェクト、協業、お仕事のご相談は Md. Shiabul Islam までお気軽にどうぞ。",
+    "metaDescription": "Md. Shiabul Islam へのお問い合わせはこちら。Web プラットフォームの開発や協業のご相談はお気軽にどうぞ。通常 24 時間以内に返信します。",
     "title": "お気軽に",
     "titleHighlight": "ご相談ください",
     "intro": "プロジェクトやアイデア、ご質問をお聞かせください。すべてのメッセージに目を通しています。",
@@ -215,5 +218,13 @@
     "errorTitle": "問題が発生しました",
     "errorBody": "ページを表示できませんでした。もう一度お試しください。",
     "retry": "再試行"
+  },
+  "consent": {
+    "title": "Cookie と アクセス解析",
+    "body": "訪問数や広告の効果を測定するために Cookie を使いたいと考えています。同意いただくまで何も読み込まれません。選択はいつでも変更できます。",
+    "accept": "同意する",
+    "decline": "拒否する",
+    "settings": "Cookie 設定",
+    "regionLabel": "Cookie の同意"
   }
 }

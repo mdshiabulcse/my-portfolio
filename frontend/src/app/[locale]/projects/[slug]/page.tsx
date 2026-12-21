@@ -12,9 +12,10 @@ import { Prose } from "@/components/ui/Prose";
 import { ProjectStatusBadge } from "@/components/ui/StatusBadge";
 import type { Locale } from "@/i18n/routing";
 import { getProject, safeDetail } from "@/lib/api";
-import { breadcrumbLd, buildMetadata } from "@/lib/seo";
+import { applyDetailSeo, breadcrumbLd, buildMetadata } from "@/lib/seo";
 import { ApiUnavailable } from "@/components/ui/EmptyState";
-import { SITE_NAME, absoluteUrl } from "@/lib/site";
+import { absoluteUrl } from "@/lib/site";
+import { getSiteName } from "@/lib/site-name";
 
 export const revalidate = 60;
 export const generateStaticParams = () => [];
@@ -23,14 +24,16 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/projects
   const { locale, slug } = await params;
   const p = await safeDetail(getProject(locale, slug));
   if (!p) return {};
+  const seo = applyDetailSeo(p.seo, { title: p.title, description: p.summary, cover: p.cover_url });
   return buildMetadata({
     locale: locale as Locale,
     path: `projects/${slug}`,
-    title: p.title,
-    description: p.summary,
+    title: seo.title,
+    description: seo.description,
     locales: p.locales,
-    noindex: p.is_fallback,
-    image: p.cover_url,
+    noindex: seo.noindex || p.is_fallback,
+    image: seo.image,
+    seoImage: seo.seoImage,
   });
 }
 
@@ -43,7 +46,9 @@ export default async function ProjectPage({ params }: PageProps<"/[locale]/proje
     getTranslations({ locale, namespace: "nav" }),
   ]);
   if (!project) return <ApiUnavailable />;
+  const siteName = await getSiteName(locale);
   const loc = locale as Locale;
+  const seo = applyDetailSeo(project.seo, { title: project.title, description: project.summary, cover: project.cover_url });
   const steps = [
     { key: "planting", text: project.steps.problem, tone: "bg-sage-light text-forest", body: "" },
     { key: "tending", text: project.steps.approach, tone: "bg-sage-light text-forest", body: "" },
@@ -55,14 +60,14 @@ export default async function ProjectPage({ params }: PageProps<"/[locale]/proje
       "@context": "https://schema.org",
       "@type": "CreativeWork",
       name: project.title,
-      description: project.summary,
+      description: seo.description,
       url: absoluteUrl(loc, `projects/${slug}`),
       inLanguage: locale,
       dateModified: project.updated_at,
       datePublished: project.year ? String(project.year) : undefined,
       keywords: project.tags.join(", "),
-      image: project.cover_url ?? undefined,
-      author: { "@type": "Person", name: SITE_NAME },
+      image: seo.seoImage ?? project.cover_url ?? undefined,
+      author: { "@type": "Person", name: siteName },
       ...(project.live_url ? { sameAs: [project.live_url] } : {}),
     },
     breadcrumbLd(loc, [

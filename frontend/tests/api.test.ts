@@ -65,3 +65,35 @@ describe("safe", () => {
     await expect(safe(Promise.reject(new ApiError("nope", 404)), [])).rejects.toMatchObject({ status: 404 });
   });
 });
+
+describe("texts and settings", () => {
+  it("getTexts requests the locale with the texts tag and keeps only string values", async () => {
+    const { getTexts } = await import("@/lib/api");
+    const fetchMock = mockFetch(200, { data: { "home.ctaTitle": "Hi", bad: 3 } });
+    await expect(getTexts("fr")).resolves.toEqual({ "home.ctaTitle": "Hi" });
+    const [url, init] = fetchMock.mock.calls[0] as unknown as [string, { next: { tags: string[] } }];
+    expect(url).toContain("/texts?locale=fr");
+    expect(init.next.tags).toEqual(["texts"]);
+  });
+
+  it("degrade to empty overrides and default settings when the API fails or lacks the endpoints", async () => {
+    const { getSettings, getTexts } = await import("@/lib/api");
+    const { DEFAULT_SETTINGS } = await import("@/lib/settings");
+    mockFetch(404, { message: "Not found." });
+    await expect(getTexts("en")).resolves.toEqual({});
+    await expect(getSettings()).resolves.toEqual(DEFAULT_SETTINGS);
+    vi.stubGlobal("fetch", vi.fn(async () => Promise.reject(new Error("down"))));
+    await expect(getTexts("en")).resolves.toEqual({});
+    await expect(getSettings()).resolves.toEqual(DEFAULT_SETTINGS);
+  });
+
+  it("getSettings normalizes the payload and uses the settings tag", async () => {
+    const { getSettings } = await import("@/lib/api");
+    const fetchMock = mockFetch(200, { data: { hero_scene: "paddy", home: { latest_work: { show: false, limit: 9 } } } });
+    const settings = await getSettings();
+    expect(settings.hero_scene).toBe("paddy");
+    expect(settings.home.latest_work).toEqual({ show: false, limit: 6 });
+    const [, init] = fetchMock.mock.calls[0] as unknown as [string, { next: { tags: string[] } }];
+    expect(init.next.tags).toEqual(["settings"]);
+  });
+});

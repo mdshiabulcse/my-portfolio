@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\HasSeo;
 use App\Models\Concerns\HasSlug;
 use App\Models\Concerns\HasTranslations;
 use App\Models\Concerns\Publishable;
@@ -15,13 +16,13 @@ use Illuminate\Support\Facades\Storage;
 
 class Post extends Model
 {
-    use HasFactory, HasSlug, HasTranslations, Publishable, RevalidatesFrontend;
+    use HasFactory, HasSeo, HasSlug, HasTranslations, Publishable, RevalidatesFrontend;
 
     public const SCENES = Project::SCENES;
 
     protected $guarded = [];
 
-    protected array $translatable = ['title', 'excerpt', 'body'];
+    protected array $translatable = ['title', 'excerpt', 'body', 'seo_title', 'seo_description'];
 
     protected array $localeKeys = ['title'];
 

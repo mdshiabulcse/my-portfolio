@@ -9,7 +9,7 @@ import { ProjectCard } from "@/components/sections/ProjectCard";
 import type { Locale } from "@/i18n/routing";
 import { getCategories, getProjects, safe } from "@/lib/api";
 import { firstParam } from "@/lib/format";
-import { breadcrumbLd, buildMetadata } from "@/lib/seo";
+import { breadcrumbLd, buildPageMetadata } from "@/lib/seo";
 import { absoluteUrl } from "@/lib/site";
 
 export const revalidate = 60;
@@ -17,7 +17,7 @@ export const revalidate = 60;
 export async function generateMetadata({ params }: PageProps<"/[locale]/projects">): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "projects" });
-  return buildMetadata({ locale: locale as Locale, path: "projects", title: t("metaTitle"), description: t("metaDescription") });
+  return buildPageMetadata("projects", { locale: locale as Locale, path: "projects", title: t("metaTitle"), description: t("metaDescription") });
 }
 
 export default async function ProjectsPage({ params, searchParams }: PageProps<"/[locale]/projects">) {

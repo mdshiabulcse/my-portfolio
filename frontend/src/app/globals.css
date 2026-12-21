@@ -532,3 +532,15 @@ html[lang="ja"] h4 {
     background-position: -200% 0;
   }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  .consent-banner {
+    animation: consent-in 0.3s ease-out both;
+  }
+  @keyframes consent-in {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+  }
+}

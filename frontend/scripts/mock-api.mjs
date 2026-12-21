@@ -192,10 +192,52 @@ function researchSummary(item, locale) {
   };
 }
 
+/** Demo admin text overrides (only for `en`; every other locale answers an empty object). */
+const textOverrides = {
+  en: {
+    "home.ctaTitle": "Let's build something together",
+    "meta.defaultTitle": "Shiabul Islam | Demo override title",
+  },
+};
+
+/** Default site settings; override with MOCK_SETTINGS='{"hero_scene":"river","home":{"cta":{"show":false}}}'. */
+function siteSettings() {
+  const section = (extra = {}) => ({ show: true, ...extra });
+  const base = {
+    hero_scene: "land",
+    home: {
+      latest_work: section({ limit: 3 }),
+      latest_writing: section({ limit: 3 }),
+      latest_research: section({ limit: 3 }),
+      about: section(),
+      experience: section(),
+      testimonials: section(),
+      cta: section(),
+    },
+    tracking: { google_tag_id: null, facebook_pixel_id: null, require_consent: true },
+    updated_at: NOW,
+  };
+  let patch = {};
+  try {
+    patch = JSON.parse(process.env.MOCK_SETTINGS ?? "{}");
+  } catch {
+    console.warn("[mock-api] MOCK_SETTINGS is not valid JSON; using defaults");
+  }
+  const home = Object.fromEntries(Object.entries(base.home).map(([key, value]) => [key, { ...value, ...(patch.home?.[key] ?? {}) }]));
+  return { ...base, tracking: { ...base.tracking, ...(patch.tracking ?? {}) }, ...(patch.hero_scene ? { hero_scene: patch.hero_scene } : {}), home };
+}
+
 function send(res, status, body) {
   res.writeHead(status, { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "public, max-age=60" });
   res.end(JSON.stringify(body));
 }
+
+// Detail-page seo object (docs/API.md). Demo: one noindex post, one post with a custom social image.
+const DETAIL_SEO = {
+  "docker-for-small-teams": { noindex: true },
+  "nginx-tuning-laravel": { image_url: "https://example.com/seo/nginx.jpg", title: "Nginx tuning cheat sheet" },
+};
+const detailSeo = (slug, title, description) => ({ title, description, image_url: null, noindex: false, ...(DETAIL_SEO[slug] ?? {}) });
 
 function handle(req, url, body) {
   const locale = UI_LOCALES.includes(url.searchParams.get("locale") ?? req.headers["x-locale"]) ? (url.searchParams.get("locale") ?? req.headers["x-locale"]) : "en";
@@ -215,10 +257,22 @@ function handle(req, url, body) {
   }
   if (req.method !== "GET") return [405, { message: "Method not allowed" }];
 
+  if (path === "/texts") return [200, { data: textOverrides[locale] ?? {} }];
+  if (path === "/settings") return [200, { data: siteSettings() }];
   if (path === "/health") return [200, { status: "ok" }];
   if (path === "/profile") {
     const p = pick(profile, locale);
     return [200, { data: { ...p, avatar_url: null, cv_url: process.env.MOCK_CV === "0" ? null : "https://example.com/cv.pdf", socials, counts: { projects: projects.length, posts: posts.length, research: research.length } } }];
+  }
+  if (path === "/seo") {
+    let data = locale === "en" ? { projects: { title: "Custom Projects SEO Title", description: "Custom projects meta description from the admin.", image_url: "https://example.com/seo/projects.jpg", noindex: false } } : {};
+    try {
+      const o = JSON.parse(process.env.MOCK_SEO ?? "null");
+      if (o) data = o[locale] ?? (Object.keys(o).some((k) => /^[a-z]{2}$/.test(k)) ? {} : o);
+    } catch {
+      /* ignore bad MOCK_SEO */
+    }
+    return [200, { data }];
   }
   if (path === "/projects") {
     let list = projects;
@@ -232,7 +286,7 @@ function handle(req, url, body) {
     const item = projects.find((p) => p.slug === project[1]);
     if (!item) return [404, { message: "Not found." }];
     const p = pick(item, locale);
-    return [200, { data: { ...summaryOf(item, locale), role: p.role, live_url: p.live_url, steps: p.steps, metrics: p.metrics, body_html: p.body_html ?? null, gallery: [], related_posts: posts.slice(0, 2).map((x) => postSummary(x, locale)) } }];
+    return [200, { data: { ...summaryOf(item, locale), role: p.role, live_url: p.live_url, steps: p.steps, metrics: p.metrics, body_html: p.body_html ?? null, seo: detailSeo(item.slug, p.title, p.summary), gallery: [], related_posts: posts.slice(0, 2).map((x) => postSummary(x, locale)) } }];
   }
   if (path === "/categories") {
     const type = q("type") === "project" ? "project" : "post";
@@ -258,7 +312,7 @@ function handle(req, url, body) {
     if (!item) return [404, { message: "Not found." }];
     const p = pick(item, locale);
     const related = posts.filter((x) => x.slug !== item.slug).sort((a) => (a.category.slug === item.category.slug ? -1 : 1)).slice(0, 3);
-    return [200, { data: { ...postSummary(item, locale), body_html: p.body_html, toc: sampleToc, seo: { title: p.title, description: p.excerpt }, author: { name: "Shiabul Islam" }, related: related.map((x) => postSummary(x, locale)) } }];
+    return [200, { data: { ...postSummary(item, locale), body_html: p.body_html, toc: sampleToc, seo: detailSeo(item.slug, p.title, p.excerpt), author: { name: "Shiabul Islam" }, related: related.map((x) => postSummary(x, locale)) } }];
   }
   if (path === "/research") {
     let list = research;
@@ -270,7 +324,7 @@ function handle(req, url, body) {
     const item = research.find((r) => r.slug === note[1]);
     if (!item) return [404, { message: "Not found." }];
     const p = pick(item, locale);
-    return [200, { data: { ...researchSummary(item, locale), body_html: p.body_html, toc: sampleToc, seo: { title: p.title, description: p.summary } } }];
+    return [200, { data: { ...researchSummary(item, locale), body_html: p.body_html, toc: sampleToc, seo: detailSeo(item.slug, p.title, p.summary) } }];
   }
   if (path === "/now") {
     const n = CONTENT_LOCALES.includes(locale) ? now[locale] : now.en;

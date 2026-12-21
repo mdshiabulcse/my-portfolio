@@ -15,10 +15,10 @@ class ResearchResource extends ResearchSummaryResource
             ...parent::toArray($request),
             'body_html' => $processed['html'],
             'toc' => $processed['toc'],
-            'seo' => [
-                'title' => $this->t('title'),
-                'description' => $this->t('summary') ?: Str::limit(trim(strip_tags($processed['html'])), 160),
-            ],
+            'seo' => $this->resource->seoArray(
+                $this->t('title'),
+                $this->t('summary') ?: Str::limit(trim(strip_tags($processed['html'])), 160),
+            ),
         ];
     }
 }

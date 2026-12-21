@@ -1,6 +1,7 @@
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { Logo } from "./Logo";
+import { CookieSettingsButton } from "@/components/tracking/ConsentBanner";
 import type { Social } from "@/lib/types";
 
 const LINKS = [
@@ -59,6 +60,7 @@ export function Footer({ brand, owner, socials }: { brand: string; owner: string
         </div>
         <div className="border-t border-sand/15 px-5 py-4 text-center text-xs text-sand/70">
           © {new Date().getFullYear()} {owner}. {t("rights")}
+          <CookieSettingsButton className="ml-3 inline-flex min-h-11 items-center px-2 underline underline-offset-2 hover:text-sage" />
         </div>
       </div>
     </footer>

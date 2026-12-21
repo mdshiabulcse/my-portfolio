@@ -2,7 +2,10 @@
   "meta": {
     "brand": "Shiabul",
     "defaultTitle": "Shiabul Islam | Ingeniero de software (PHP, Python y JavaScript)",
-    "description": "Portafolio, blog y diario de investigación de Md. Shiabul Islam: ingeniero de software que trabaja con PHP, Python y JavaScript y crea plataformas web fiables."
+    "description": "Portafolio, blog y diario de investigación de Md. Shiabul Islam: ingeniero de software que trabaja con PHP, Python y JavaScript y crea plataformas web fiables.",
+    "ogLineOne": "Del pueblo",
+    "ogLineTwo": "a la web",
+    "ogTagline": "Ingeniero de software · PHP, Python y JavaScript"
   },
   "nav": {
     "primary": "Navegación principal",
@@ -215,5 +218,13 @@
     "errorTitle": "Algo salió mal",
     "errorBody": "No se pudo mostrar la página. Inténtalo de nuevo.",
     "retry": "Reintentar"
+  },
+  "consent": {
+    "title": "Cookies y analítica",
+    "body": "Me gustaría usar cookies para medir las visitas y el alcance de mis anuncios. No se carga nada si no aceptas, y puedes cambiar de opinión cuando quieras.",
+    "accept": "Aceptar",
+    "decline": "Rechazar",
+    "settings": "Ajustes de cookies",
+    "regionLabel": "Consentimiento de cookies"
   }
 }

@@ -2,6 +2,7 @@
 
 import { useId, useState, type FormEvent } from "react";
 import { useTranslations } from "next-intl";
+import { track } from "@/lib/track";
 import { fieldErrors, type ContactField } from "@/lib/contact-schema";
 
 type Status = "idle" | "sending" | "success" | "error";
@@ -48,6 +49,7 @@ export function ContactForm() {
       };
       if (response.ok) {
         form.reset();
+        track({ google: "generate_lead", meta: "Lead" });
         setStatus("success");
         setNotice(t("success"));
         return;

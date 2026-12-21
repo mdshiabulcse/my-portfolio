@@ -20,9 +20,9 @@ class LocaleTabs
         return self::make($attribute, $label, fn (string $name, string $locale) => TextInput::make($name)->maxLength($maxLength), $required);
     }
 
-    public static function textarea(string $attribute, ?string $label = null, bool $required = false, int $rows = 4): Tabs
+    public static function textarea(string $attribute, ?string $label = null, bool $required = false, int $rows = 4, int $maxLength = 5000): Tabs
     {
-        return self::make($attribute, $label, fn (string $name, string $locale) => Textarea::make($name)->rows($rows)->maxLength(5000), $required);
+        return self::make($attribute, $label, fn (string $name, string $locale) => Textarea::make($name)->rows($rows)->maxLength($maxLength), $required);
     }
 
     public static function rich(string $attribute, ?string $label = null, bool $required = false): Tabs

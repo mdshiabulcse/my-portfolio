@@ -2,7 +2,10 @@
   "meta": {
     "brand": "Shiabul",
     "defaultTitle": "Shiabul Islam | 软件工程师（PHP、Python 与 JavaScript）",
-    "description": "Md. Shiabul Islam 的作品集、博客与研究笔记——一位使用 PHP、Python 和 JavaScript 构建可靠 Web 平台的软件工程师。"
+    "description": "Md. Shiabul Islam 的作品集、博客与研究笔记——一位使用 PHP、Python 和 JavaScript 构建可靠 Web 平台的软件工程师。",
+    "ogLineOne": "从乡村",
+    "ogLineTwo": "到网络",
+    "ogTagline": "软件工程师 · PHP、Python 与 JavaScript"
   },
   "nav": {
     "primary": "主导航",
@@ -144,7 +147,7 @@
   },
   "research": {
     "metaTitle": "研究",
-    "metaDescription": "关于性能、SEO、队列与架构的研究笔记——从最初的种子到收获。",
+    "metaDescription": "关于性能、SEO、队列与架构的研究笔记——从最初的种子到最终的收获，记录每一次尝试与发现。",
     "subtitle": "钓鱼笔记",
     "intro": "耐心的探索：有的想法已撒网，有的已捕获，有的还是种子。",
     "all": "全部",
@@ -164,7 +167,7 @@
   },
   "now": {
     "metaTitle": "近况",
-    "metaDescription": "我现在正在构建、学习和阅读的内容。",
+    "metaDescription": "我现在正在做什么：正在构建的项目、正在学习的内容、正在阅读的书籍，以及近期工作的时间线。",
     "subtitle": "池塘日记",
     "updated": "更新于 {date}",
     "itemsTitle": "此刻",
@@ -178,7 +181,7 @@
   },
   "contact": {
     "metaTitle": "联系",
-    "metaDescription": "就项目、合作或工作机会联系 Md. Shiabul Islam。",
+    "metaDescription": "联系 Md. Shiabul Islam：欢迎交流 Web 平台开发、系统运维与合作机会，通常会在 24 小时内回复。",
     "title": "我们来",
     "titleHighlight": "聊聊",
     "intro": "请告诉我您的项目、想法或问题。每条消息我都会亲自阅读。",
@@ -215,5 +218,13 @@
     "errorTitle": "出了点问题",
     "errorBody": "页面无法显示，请重试。",
     "retry": "重试"
+  },
+  "consent": {
+    "title": "Cookie 与统计",
+    "body": "我希望使用 Cookie 来统计访问量和广告效果。只有在您同意后才会加载任何内容，您也可以随时更改选择。",
+    "accept": "接受",
+    "decline": "拒绝",
+    "settings": "Cookie 设置",
+    "regionLabel": "Cookie 同意"
   }
 }

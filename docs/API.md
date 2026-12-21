@@ -72,8 +72,9 @@ List of **PostSummary** with `meta`:
 ```json
 { "slug":"zero-downtime-deploys","title":"…","excerpt":"…","category":{"slug":"laravel","name":"Laravel"},
   "published_at":"2026-12-12T09:00:00Z","reading_minutes":6,"scene":"river","cover_url":null,
-  "featured":true,"locales":["en","bn"],"is_fallback":false,"updated_at":"…" }
+  "featured":true,"noindex":false,"locales":["en","bn"],"is_fallback":false,"updated_at":"…" }
 ```
+`noindex` mirrors the admin's SEO flag so feeds can skip hidden posts. Content flagged noindex (and static pages flagged in Page SEO) is omitted from `GET /sitemap`.
 ### GET /posts/{slug}
 PostSummary plus `body_html` (headings carry `id` attributes), `toc:[{id,text,level}]` (h2/h3),
 `seo:{title,description}`, `author:{name}`, `related:[PostSummary]` (max 3, same category first).
@@ -97,6 +98,65 @@ Summary plus `body_html`, `toc`, `seo`.
 {"type":"project","slug":"…","locales":["en"],"updated_at":"…"}, {"type":"post",…}, {"type":"research",…} ] }`
 Static paths: `""`, `about`, `projects`, `blog`, `research`, `now`, `contact`.
 
+### GET /texts  (`?locale=xx`)
+Admin overrides of the website's interface texts (the strings that otherwise come from
+`frontend/messages/{locale}.json`). Returns **only the overridden keys for exactly the requested locale**
+(no cross-locale fallback; keys without an override keep the frontend's own default text):
+```json
+{ "data": { "home.ctaTitle": "Let's build something together", "footer.blurb": "…" } }
+```
+Keys are dotted paths into the messages file. Values are plain text (no HTML). ICU placeholders such as `{name}`
+must be exactly the same set as in the default text (the backend validates this when saving; the frontend
+also ignores any override whose placeholders differ or whose braces are unbalanced). Tag: `texts`.
+
+### GET /settings
+Home-page and layout settings managed in the admin ("Site settings", a singleton):
+```json
+{ "data": {
+  "hero_scene": "land",
+  "home": {
+    "latest_work":     { "show": true, "limit": 3 },
+    "latest_writing":  { "show": true, "limit": 3 },
+    "latest_research": { "show": true, "limit": 3 },
+    "about":           { "show": true },
+    "experience":      { "show": true },
+    "testimonials":    { "show": true },
+    "cta":             { "show": true }
+  },
+  "tracking": {
+    "google_tag_id": "G-XXXXXXXXXX",
+    "facebook_pixel_id": "123456789012345",
+    "require_consent": true
+  },
+  "updated_at": "…" } }
+```
+`tracking.google_tag_id` is a GA4 measurement id (`G-…`), a Google Tag Manager container (`GTM-…`) or a Google Ads id (`AW-…`); `facebook_pixel_id` is the numeric Meta Pixel id; either may be `null` (= off). `require_consent` (default `true`): when true the frontend loads
+no tracking script until the visitor accepts in the cookie banner. The backend is the single source
+of truth: a value saved in the admin wins, otherwise the backend `.env` defaults `GOOGLE_TAG_ID`, `FACEBOOK_PIXEL_ID` and
+`TRACKING_REQUIRE_CONSENT` are served (invalid ids are returned as `null`). The frontend has **no** tracking settings of its own,
+and must still validate ids against strict patterns before using them (never interpolate unvalidated text into scripts).
+`limit` is 1–6. `hero_scene` is one of `land | paddy | river | pond | village`. Tag: `settings`.
+
+### GET /seo  (`?locale=xx`)
+Admin-managed SEO for the **static pages**, keyed by page: `home`, `about`, `projects`, `blog`, `research`, `now`, `contact`.
+Only pages that have at least one filled field are returned; every field is optional and resolved for the requested
+locale only (no cross-locale fallback — a missing value means "use the frontend default"):
+```json
+{ "data": {
+  "home":  { "title": "Custom <title>", "description": "Custom meta description", "image_url": "https://…/storage/seo/home.jpg", "noindex": false },
+  "about": { "title": null, "description": "…", "image_url": null, "noindex": false }
+}}
+```
+`title` ≤ 70 and `description` ≤ 170 characters (validated in the admin). `noindex: true` makes the frontend emit
+`robots: noindex, follow` for that page in that locale. An empty result is `{ "data": {} }`. Tag: `seo`.
+
+### Detail-page `seo` object
+`GET /posts/{slug}`, `GET /research/{slug}` and `GET /projects/{slug}` all return
+`"seo": { "title": string, "description": string, "image_url": string|null, "noindex": boolean }`.
+`title`/`description` are the admin's SEO values for the requested locale, falling back to the content's own
+title and excerpt/summary (so they are never empty); `image_url` is the admin's social image or `null` (the frontend then
+uses the cover, then the generated site card); `noindex` is the admin's flag.
+
 ### POST /contact
 Body `{ "name","email","message","website" }` (`website` is a honeypot: must be empty).
 Validation: name 2–100, email valid, message 10–3000. Rate limit 5/min/IP.
@@ -111,10 +171,10 @@ On create/update/delete of any content model, Laravel sends (queued, failure-tol
 `{ "tags": ["posts","post:zero-downtime-deploys","sitemap"] }`
 
 Tags used by the frontend `fetch(..., { next: { tags } })`:
-`profile`, `projects`, `project:{slug}`, `posts`, `post:{slug}`, `categories`, `research`,
+`profile`, `texts`, `settings`, `seo`, `projects`, `project:{slug}`, `posts`, `post:{slug}`, `categories`, `research`,
 `research:{slug}`, `now`, `sitemap`.
 
 ## Admin (Laravel Filament) — `/admin`
-CRUD for: Profile (singleton), Experiences, Skills, Education, Certifications, Testimonials, Projects,
+CRUD for: Website texts (edit-only list of every interface string, per language, with the default shown and "reset"), Site settings (singleton), Profile (singleton), Experiences, Skills, Education, Certifications, Testimonials, Projects,
 Categories, Posts, Research notes, Now items, Timeline entries, Messages (read-only + mark read).
 Every translatable field has one tab per locale (en, bn, fr, es, zh, ja).

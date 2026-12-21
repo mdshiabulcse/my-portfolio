@@ -9,7 +9,7 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import type { Locale } from "@/i18n/routing";
 import { getResearchList, safe } from "@/lib/api";
 import { firstParam } from "@/lib/format";
-import { breadcrumbLd, buildMetadata } from "@/lib/seo";
+import { breadcrumbLd, buildPageMetadata } from "@/lib/seo";
 import type { ResearchStatus } from "@/lib/types";
 
 export const revalidate = 60;
@@ -19,7 +19,7 @@ const STATUSES: ResearchStatus[] = ["casting", "caught", "seed"];
 export async function generateMetadata({ params }: PageProps<"/[locale]/research">): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "research" });
-  return buildMetadata({ locale: locale as Locale, path: "research", title: t("metaTitle"), description: t("metaDescription") });
+  return buildPageMetadata("research", { locale: locale as Locale, path: "research", title: t("metaTitle"), description: t("metaDescription") });
 }
 
 export default async function ResearchPage({ params, searchParams }: PageProps<"/[locale]/research">) {

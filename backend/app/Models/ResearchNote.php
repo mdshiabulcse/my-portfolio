@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\HasSeo;
 use App\Models\Concerns\HasSlug;
 use App\Models\Concerns\HasTranslations;
 use App\Models\Concerns\Publishable;
@@ -12,7 +13,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class ResearchNote extends Model
 {
-    use HasFactory, HasSlug, HasTranslations, Publishable, RevalidatesFrontend;
+    use HasFactory, HasSeo, HasSlug, HasTranslations, Publishable, RevalidatesFrontend;
 
     public const STATUSES = ['casting' => 'Casting', 'caught' => 'Caught', 'seed' => 'Seed'];
 
@@ -20,7 +21,7 @@ class ResearchNote extends Model
 
     protected $guarded = [];
 
-    protected array $translatable = ['title', 'summary', 'body'];
+    protected array $translatable = ['title', 'summary', 'body', 'seo_title', 'seo_description'];
 
     protected array $localeKeys = ['title'];
 

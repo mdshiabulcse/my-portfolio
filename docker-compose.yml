@@ -37,6 +37,9 @@ services:
       REVALIDATE_SECRET: ${REVALIDATE_SECRET:?set REVALIDATE_SECRET}
       QUEUE_CONNECTION: database
       CONTACT_MAIL_TO: ${CONTACT_MAIL_TO:-}
+      GOOGLE_TAG_ID: ${GOOGLE_TAG_ID:-}
+      FACEBOOK_PIXEL_ID: ${FACEBOOK_PIXEL_ID:-}
+      TRACKING_REQUIRE_CONSENT: ${TRACKING_REQUIRE_CONSENT:-true}
     volumes:
       - storage:/var/www/html/storage/app/public
 

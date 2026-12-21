@@ -27,13 +27,18 @@ const imgSources = ["'self'", "data:", "blob:", apiOrigin && new URL(apiOrigin).
   .filter(Boolean)
   .join(" ");
 
+const GTM = "https://www.googletagmanager.com";
+const GA = "https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com";
+const FB = "https://www.facebook.com https://connect.facebook.net";
+
 const csp = [
   "default-src 'self'",
-  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""}`,
+  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""} ${GTM} https://connect.facebook.net`,
   "style-src 'self' 'unsafe-inline'",
-  `img-src ${imgSources}`,
+  `img-src ${imgSources} https://www.google-analytics.com ${GTM} https://www.facebook.com`,
   "font-src 'self' data:",
-  `connect-src 'self'${isDev ? " ws:" : ""}`,
+  `connect-src 'self'${isDev ? " ws:" : ""} ${GA} ${GTM} ${FB}`,
+  `frame-src ${GTM}`,
   "frame-ancestors 'none'",
   "base-uri 'self'",
   "form-action 'self'",

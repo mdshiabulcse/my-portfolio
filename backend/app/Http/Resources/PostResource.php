@@ -18,7 +18,7 @@ class PostResource extends PostSummaryResource
             ...parent::toArray($request),
             'body_html' => $processed['html'],
             'toc' => $processed['toc'],
-            'seo' => ['title' => $title, 'description' => $description],
+            'seo' => $this->resource->seoArray($title, $description),
             'author' => ['name' => Profile::query()->value('name')],
             'related' => PostSummaryResource::collection($this->resource->getRelation('related')),
         ];
