@@ -9,7 +9,8 @@
     "lint": "eslint",
     "typecheck": "next typegen && tsc --noEmit",
     "mock-api": "node scripts/mock-api.mjs",
-    "test": "vitest run"
+    "test": "vitest run",
+    "package:hostinger": "node scripts/package-hostinger.mjs"
   },
   "dependencies": {
     "next": "16.5.3",

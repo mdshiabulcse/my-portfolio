@@ -1,0 +1,55 @@
+name: Deploy frontend to Hostinger (Node.js)
+
+# Manual trigger only, so nothing is deployed by accident.
+# Builds on Linux (so native modules like sharp match Hostinger's servers), then uploads over FTP.
+# Needs the repository secrets/variables listed in docs/DEPLOY-HOSTINGER.md (Method B).
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-frontend-hostinger
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+
+      - name: Build (production values are baked into the build)
+        env:
+          NEXT_PUBLIC_SITE_URL: ${{ vars.SITE_URL }}
+          API_URL: ${{ vars.API_URL }}
+          NEXT_PUBLIC_ASSET_ORIGIN: ${{ vars.ASSET_ORIGIN }}
+          REVALIDATE_SECRET: ${{ secrets.REVALIDATE_SECRET }}
+        run: npm run build
+
+      - name: Package standalone output
+        run: node scripts/package-hostinger.mjs
+
+      - name: Upload to Hostinger
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.HOSTINGER_FTP_HOST }}
+          username: ${{ secrets.HOSTINGER_FTP_USERNAME }}
+          password: ${{ secrets.HOSTINGER_FTP_PASSWORD }}
+          server-dir: ${{ secrets.HOSTINGER_FRONTEND_DIR }}
+          local-dir: frontend/dist-hostinger/
+          # Never touch the .htaccess that hPanel manages for the Node.js app.
+          exclude: |
+            **/.htaccess
+            **/.git*
+            **/.git*/**

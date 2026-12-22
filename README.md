@@ -58,6 +58,7 @@ CI (`.github/workflows/ci.yml`) runs the same checks on every push/PR that touch
 ## Deploy
 
 - **Docker (single server):** copy `.env.example` → `.env`, fill the values, then `docker compose up -d --build`. `deploy/nginx.conf` routes `example.com` → Next.js and `api.example.com` (also the admin) → Laravel. Put TLS in front (Cloudflare, Caddy, certbot). *The Docker files have not been built in this repository's CI yet — run a first build on the server and check the logs.*
+- **Hostinger (shared/Cloud Node.js hosting):** step-by-step guide with `.htaccess`, GitHub import or FTP deploy: [`docs/DEPLOY-HOSTINGER.md`](docs/DEPLOY-HOSTINGER.md).
 - **Without Docker:** Laravel on php-fpm + Nginx (run `php artisan optimize`, a `queue:work` service, and `storage:link`); Next.js with `node .next/standalone/server.js` behind Nginx, or on Vercel. See `backend/README.md` and `frontend/README.md`.
 - **Go-live checklist:** set real `APP_URL`, `FRONTEND_URL`, `NEXT_PUBLIC_SITE_URL`; strong `REVALIDATE_SECRET`; change the admin password; replace the sample blog posts, research notes and village story with your own words; fill in project years; upload your photo and CV in *Profile*; add 301 redirects from old URLs if the domain changes; submit `/sitemap.xml` to Google Search Console.
 

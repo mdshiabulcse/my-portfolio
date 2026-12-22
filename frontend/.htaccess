@@ -1,0 +1,51 @@
+# =====================================================================================
+# shiabul.com — Hostinger .htaccess for the Next.js frontend (Node.js app)
+#
+# FILE LOCATION: frontend/.htaccess (this project). It is NOT bundled or uploaded automatically.
+# HOW TO USE: open the .htaccess that hPanel created for your Node.js app (File Manager)
+# and MERGE these rules into it. Do NOT delete or edit the block that hPanel/CloudLinux
+# wrote between "PASSENGER CONFIGURATION BEGIN" and "PASSENGER CONFIGURATION END" —
+# it is what starts your Node.js app. Do NOT upload this file over the existing one.
+# Replace "shiabul.com" with your real domain everywhere below.
+# Guide: docs/DEPLOY-HOSTINGER.md (Part 1, step 6)
+# =====================================================================================
+
+# Never list folder contents
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+
+# 1) Always use HTTPS (also works behind Hostinger's proxy)
+RewriteCond %{HTTPS} !=on
+RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# 2) One canonical host (SEO): www -> non-www.
+#    Prefer www instead? Swap the two hosts in the lines below.
+RewriteCond %{HTTP_HOST} ^www\.shiabul\.com$ [NC]
+RewriteRule ^ https://shiabul.com%{REQUEST_URI} [L,R=301]
+
+# 3) Old static-site URLs -> the new site (keeps old Google links working)
+RewriteRule ^index\.(php|html?)$ /en [L,R=301]
+</IfModule>
+
+# Tell browsers to use HTTPS only. Enable AFTER you have confirmed HTTPS works on the
+# domain and all sub-domains you use; browsers remember this for a year.
+<IfModule mod_headers.c>
+Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains" "expr=%{HTTPS} == 'on'"
+</IfModule>
+# (Other security headers and the Content-Security-Policy are already sent by the Next.js app itself.)
+
+# Compress text responses
+<IfModule mod_deflate.c>
+AddOutputFilterByType DEFLATE text/html text/plain text/css text/xml application/xml application/rss+xml application/json application/javascript image/svg+xml
+</IfModule>
+
+# Never serve hidden / secret / log files
+<FilesMatch "^\.(?!well-known)">
+  Require all denied
+</FilesMatch>
+<FilesMatch "\.(env|log|lock|md|map)$">
+  Require all denied
+</FilesMatch>

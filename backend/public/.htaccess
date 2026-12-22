@@ -1,9 +1,23 @@
+# =====================================================================================
+# Laravel API + admin — Apache/LiteSpeed rules (Hostinger and any Apache host).
+# FILE LOCATION: backend/public/.htaccess. The document root of the API (sub)domain must be this
+# "public" folder. Replace nothing here; the rules are domain independent.
+# Guide: docs/DEPLOY-HOSTINGER.md (Part 2)
+# =====================================================================================
+
 <IfModule mod_rewrite.c>
     <IfModule mod_negotiation.c>
         Options -MultiViews -Indexes
     </IfModule>
 
     RewriteEngine On
+
+    # Always HTTPS in production (skipped for local hosts such as localhost, *.test, *.local)
+    RewriteCond %{HTTPS} !=on
+    RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+    RewriteCond %{HTTP_HOST} !(^|\.)(localhost|test|local)(:[0-9]+)?$ [NC]
+    RewriteCond %{HTTP_HOST} !^127\.0\.0\.1(:[0-9]+)?$
+    RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 
     # Handle Authorization Header
     RewriteCond %{HTTP:Authorization} .
@@ -22,4 +36,43 @@
     RewriteCond %{REQUEST_FILENAME} !-d
     RewriteCond %{REQUEST_FILENAME} !-f
     RewriteRule ^ index.php [L]
+</IfModule>
+
+# Only index.php may run as PHP. Any other .php file that ends up in public/ cannot be executed.
+<IfModule mod_authz_core.c>
+    <FilesMatch "^(?!index\.php$).*\.php$">
+        Require all denied
+    </FilesMatch>
+    # Never serve hidden, secret or source files
+    <FilesMatch "^\.(?!well-known)">
+        Require all denied
+    </FilesMatch>
+    <FilesMatch "\.(env|log|lock|sql|sqlite|bak|md)$">
+        Require all denied
+    </FilesMatch>
+</IfModule>
+
+<IfModule mod_headers.c>
+    # Tell browsers to use HTTPS only (enable once HTTPS works on this host; browsers remember it for a year)
+    Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains" "expr=%{HTTPS} == 'on'"
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header unset X-Powered-By
+</IfModule>
+
+# Compress JSON and text
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/plain text/css text/xml application/xml application/rss+xml application/json application/javascript image/svg+xml
+</IfModule>
+
+# Uploaded images (covers, screenshots, social images) can be cached by browsers and CDNs
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType image/jpeg "access plus 30 days"
+    ExpiresByType image/png "access plus 30 days"
+    ExpiresByType image/webp "access plus 30 days"
+    ExpiresByType image/svg+xml "access plus 30 days"
+    ExpiresByType text/css "access plus 7 days"
+    ExpiresByType application/javascript "access plus 7 days"
 </IfModule>
