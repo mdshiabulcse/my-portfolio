@@ -47,6 +47,12 @@ const csp = [
 
 const nextConfig: NextConfig = {
   output: "standalone",
+  experimental: {
+    // Compile PostCSS/Tailwind in worker threads instead of child processes that talk over local sockets.
+    // Some build hosts (e.g. Hostinger's builder) sandbox local connections, which fails with
+    // "failed to pipe response / sandbox or firewall blocks connections" while processing globals.css.
+    turbopackPluginRuntimeStrategy: "workerThreads",
+  },
   poweredByHeader: false,
   compress: true,
   images: {

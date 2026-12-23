@@ -151,6 +151,7 @@ Finally submit `https://shiabul.com/sitemap.xml` in **Google Search Console** an
 | **503 / "Service unavailable"** right after deploy | App is not running. hPanel → Node.js app → check logs, startup file is `server.js` (Methods B/C) or `npm start` (A), then **Restart**. |
 | **500 on every page** | Wrong `API_URL`, backend offline, or missing env vars. The site shows a friendly "pond is quiet" page when only the backend is down — a hard 500 means the app itself failed; read the app log. |
 | Build "killed" / out of memory | Use Method B (build on GitHub). |
+| Build fails at `globals.css` with "sandbox or firewall that blocks connections" / "workerThreads" | Hostinger's builder blocks the local socket Next.js uses for PostCSS/Tailwind. Fixed in `frontend/next.config.ts` (`experimental.turbopackPluginRuntimeStrategy: "workerThreads"`) — pull the latest code and redeploy. If it ever returns, set the build command to `npx next build --webpack`. |
 | Images (covers/screenshots) broken | `NEXT_PUBLIC_ASSET_ORIGIN` / `API_URL` were not set **at build time**, or the backend `APP_URL` is wrong (image URLs must be `https://api…/storage/...`). Rebuild. |
 | `sharp` / "Could not load the sharp module" errors | The build was made on Windows/macOS. Rebuild on Linux (Method A or B). |
 | Pages show **old** content | Backend `FRONTEND_URL` or `REVALIDATE_SECRET` wrong. Test the `curl .../api/revalidate` command in Step 8; pages also self-refresh every 60 seconds. |
@@ -238,3 +239,98 @@ Open `https://api.shiabul.com/admin/login`, sign in, check an image upload (a pr
 | Infinite redirects | Hostinger "Force HTTPS" plus the `.htaccess` rule: keep only one. |
 | `/.env` reachable | The document root is the project folder and `backend/.htaccess` is missing or ignored — set the document root to `public`. |
 | Frontend cannot read data | `API_URL` in the frontend, CORS is not needed (server-side requests); check the API URL opens in a browser and SSL is valid. |
+
+---
+
+# বাংলায় সংক্ষিপ্ত নির্দেশিকা (Bangla summary)
+
+> উপরের ইংরেজি গাইডটিই মূল গাইড। এটি তারই সংক্ষিপ্ত বাংলা রূপ, যাতে ধাপগুলো দ্রুত বোঝা যায়।
+
+## ১. কী কোথায় চলবে
+
+| অংশ | ফোল্ডার | ধরন | Hostinger-এ কোথায় |
+|---|---|---|---|
+| **ফ্রন্টএন্ড** (পাবলিক ওয়েবসাইট) | `frontend/` | Node.js অ্যাপ (Next.js) | Node.js অ্যাপ সাপোর্ট করে এমন প্ল্যান (সাধারণত Business/Cloud) অথবা VPS |
+| **ব্যাকএন্ড** (API + অ্যাডমিন প্যানেল) | `backend/` | PHP অ্যাপ (Laravel) | সাধারণ PHP হোস্টিং + MySQL, আলাদা সাবডোমেইনে (যেমন `api.shiabul.com`) |
+
+- সাধারণ শেয়ার্ড প্ল্যানে (Node.js ছাড়া) ফ্রন্টএন্ড চলবে না। ওয়েবসাইটটি শুধু কিছু ফাইলের ফোল্ডার নয়, এটি ব্যাকএন্ড থেকে ডেটা আনে এবং পোস্ট প্রকাশ করলে নিজে থেকে হালনাগাদ হয়।
+- **আগে ব্যাকএন্ড অনলাইনে তুলুন, তারপর ফ্রন্টএন্ড।**
+
+## ২. `.htaccess` ফাইল: প্রতিটি অ্যাপের নিজের ফোল্ডারে
+
+| ফাইল | কখন কাজ করে | কী করে |
+|---|---|---|
+| `frontend/.htaccess` | হাত দিয়ে মার্জ করতে হয় (নিচে দেখুন) | HTTPS বাধ্যতামূলক; `www` থেকে `www`-ছাড়া ডোমেইনে রিডাইরেক্ট; পুরোনো `index.php` লিংক `/en`-এ; কম্প্রেশন; HSTS; `.env`/লগ ইত্যাদি গোপন ফাইল বন্ধ |
+| `backend/public/.htaccess` | ডকুমেন্ট রুট `public` হলে নিজে থেকেই | Laravel-এর রাউটিং নিয়ম + HTTPS বাধ্যতামূলক (লোকালহোস্টে নয়); শুধু `index.php` PHP হিসেবে চলবে; গোপন ফাইল বন্ধ; নিরাপত্তা হেডার; কম্প্রেশন; ছবির জন্য ক্যাশ |
+| `backend/.htaccess` | শুধু বিকল্প হিসেবে | ডকুমেন্ট রুট `public`-এ সেট করা না গেলে সব অনুরোধ `public/`-এ পাঠায় এবং `.env`, `vendor/`, `app/` ইত্যাদি আটকে দেয় |
+
+### ফ্রন্টএন্ডের `.htaccess` যেভাবে বসাবেন
+
+1. hPanel → **File Manager** → Node.js অ্যাপের মূল ফোল্ডার (যেখানে `server.js` আছে) খুলুন এবং *Show hidden files* চালু করুন।
+2. সেখানে hPanel-এর তৈরি করা `.htaccess` খুলুন। এতে `PASSENGER CONFIGURATION BEGIN` থেকে `END` পর্যন্ত একটি অংশ আছে। **এটি কখনো মুছবেন বা বদলাবেন না**, এটিই আপনার অ্যাপ চালু রাখে।
+3. `frontend/.htaccess`-এর নিয়মগুলো কপি করে ওই অংশের **নিচে** পেস্ট করুন। `shiabul.com` বদলে আপনার ডোমেইন লিখুন।
+4. সেভ করুন। সাইটে 500 এরর এলে শেষে যোগ করা অংশটি সরিয়ে একটু একটু করে আবার যোগ করুন।
+
+> **সতর্কতা:** `.htaccess` ফাইল FTP বা GitHub Actions দিয়ে আপলোড করবেন না। তাহলে Hostinger-এর `PASSENGER` অংশ মুছে যাবে এবং অ্যাপ বন্ধ হয়ে যাবে। তাই ডিপ্লয় স্ক্রিপ্ট ইচ্ছা করেই এটি বাদ দেয়।
+
+### ব্যাকএন্ডের `.htaccess`
+
+- সাবডোমেইনের **ডকুমেন্ট রুট `backend/public` ফোল্ডারে** সেট করুন (hPanel → Domains → Subdomains → কাস্টম ফোল্ডার)। তাহলে `backend/public/.htaccess` নিজে থেকেই কাজ করবে, আর কিছু করতে হবে না।
+- এতে `.env` ও সোর্স কোড ওয়েব-রুটের বাইরে থাকে, যা সবচেয়ে নিরাপদ।
+- `backend/.htaccess` শুধু তখনই কাজে লাগবে যখন কোনোভাবেই ডকুমেন্ট রুট বদলানো যায় না।
+
+## ৩. ফ্রন্টএন্ড ডিপ্লয় (পার্ট ১): ধাপে ধাপে
+
+1. **প্ল্যান দেখুন:** hPanel-এ *Websites → Add website → Node.js Apps* আছে কি না। না থাকলে প্ল্যান আপগ্রেড করুন অথবা VPS নিন।
+2. **মান ঠিক করুন:**
+   - `NEXT_PUBLIC_SITE_URL` = `https://shiabul.com`
+   - `API_URL` = `https://api.shiabul.com/api/v1`
+   - `NEXT_PUBLIC_ASSET_ORIGIN` = `https://api.shiabul.com`
+   - `REVALIDATE_SECRET` = একটি লম্বা র‍্যান্ডম স্ট্রিং (ব্যাকএন্ডের `.env`-এর সাথে হুবহু এক)
+   - `NODE_ENV` = `production`
+3. **একটি পদ্ধতি বেছে নিন:**
+   - **ক. GitHub থেকে ইমপোর্ট (সবচেয়ে সহজ):** Git রিপোজিটরি সংযুক্ত করুন, Root directory `frontend`, Build `npm install && npm run build`, Start `npm start`, Node 22। সব এনভায়রনমেন্ট ভ্যারিয়েবল **প্রথম বিল্ডের আগে** দিন।
+   - **খ. GitHub Actions + FTP:** hPanel-এ খালি Node.js অ্যাপ বানান (স্টার্টআপ ফাইল `server.js`), FTP অ্যাকাউন্ট খুলুন, GitHub-এ secrets ও variables বসান, তারপর *Actions → Deploy frontend to Hostinger → Run workflow*। বিল্ড Linux-এ হয়, তাই ছবির টুল ঠিকভাবে চলে।
+   - **গ. নিজের Linux/WSL-এ বিল্ড করে আপলোড:** `npm run build` তারপর `node scripts/package-hostinger.mjs`, এরপর `dist-hostinger/`-এর **ভেতরের সব কিছু** আপলোড করুন।
+4. **ডোমেইন ও SSL:** অ্যাপে ডোমেইন যুক্ত করুন, DNS-এ `@` ও `www` রেকর্ড দিন, ফ্রি SSL চালু করুন।
+5. **`.htaccess` মার্জ করুন** (উপরের ২ নম্বর অংশ)।
+6. **যাচাই করুন:** `curl -I https://shiabul.com`, `/sitemap.xml`-এ `localhost` নেই কি না, `/robots.txt`, এবং `/api/revalidate` টেস্ট। ব্রাউজারে `/en`, `/bn`, প্রজেক্টের পাতা, ব্লগ পোস্ট ও কন্টাক্ট ফর্ম পরীক্ষা করুন।
+7. **Google Search Console-এ** `https://shiabul.com/sitemap.xml` জমা দিন।
+
+> **মনে রাখবেন:** `NEXT_PUBLIC_SITE_URL`, `API_URL` ও `NEXT_PUBLIC_ASSET_ORIGIN` বিল্ডের সময় ঢুকে যায়। এগুলো বদলালে আবার বিল্ড ও ডিপ্লয় করতে হবে। **Windows বা Mac-এ বিল্ড করা ফোল্ডার Hostinger-এ আপলোড করবেন না।** সেখানে ছবির টুল ভিন্ন সিস্টেমের জন্য বানানো, Hostinger-এর Linux-এ ছবি ভেঙে যাবে।
+
+## ৪. ব্যাকএন্ড ডিপ্লয় (পার্ট ২): ধাপে ধাপে
+
+1. সাবডোমেইন `api.shiabul.com` বানান, ডকুমেন্ট রুট `.../backend/public`, PHP **8.4** (বা 8.3), এক্সটেনশন: `intl`, `gd`, `mbstring`, `pdo_mysql`, `fileinfo`, `zip`, `dom`, `curl`, `openssl`। SSL চালু করুন।
+2. কোড আপলোড করুন (Git ক্লোন বা FTP)। SSH-এ ব্যাকএন্ড ফোল্ডারে:
+   ```bash
+   composer install --no-dev --optimize-autoloader
+   cp .env.example .env && php artisan key:generate
+   ```
+3. `.env` সম্পাদনা: `APP_ENV=production`, `APP_DEBUG=false`, `APP_URL=https://api.shiabul.com`, MySQL তথ্য (Hostinger-এ `DB_HOST=localhost`), `FRONTEND_URL=https://shiabul.com`, `REVALIDATE_SECRET` (ফ্রন্টএন্ডের সাথে এক), ইচ্ছামতো `GOOGLE_TAG_ID`, `FACEBOOK_PIXEL_ID`, `CONTACT_MAIL_TO`।
+4. চালান:
+   ```bash
+   php artisan migrate --force
+   php artisan db:seed --force       # শুধু প্রথমবার
+   php artisan storage:link          # আপলোড করা ছবি পাবলিক করে
+   php artisan optimize
+   ```
+5. **নিজের অ্যাডমিন ইউজার বানান** এবং ডেমো লগইন রাখবেন না। শক্তিশালী ও আলাদা পাসওয়ার্ড দিন।
+6. **যাচাই:** `https://api.shiabul.com/api/v1/health` থেকে `{"status":"ok"}` আসা উচিত। `https://api.shiabul.com/.env` কখনো 200 দেবে না (403 বা 404 হতে হবে)। অ্যাডমিনে লগইন করে একটি ছবি আপলোড দিয়ে দেখুন।
+
+## ৫. প্রচলিত সমস্যা
+
+| সমস্যা | সম্ভাব্য সমাধান |
+|---|---|
+| ফ্রন্টএন্ডে 503 | অ্যাপ চালু নেই। hPanel-এ লগ দেখুন, স্টার্টআপ ফাইল ঠিক আছে কি না দেখুন, তারপর Restart দিন। |
+| সব পাতায় 500 | `API_URL` ভুল বা ব্যাকএন্ড বন্ধ। শুধু ব্যাকএন্ড বন্ধ থাকলে সাইটে "pond is quiet" বার্তা দেখায়। |
+| বিল্ড "killed"/মেমরি শেষ | পদ্ধতি **খ** (GitHub Actions) ব্যবহার করুন। |
+| বিল্ড `globals.css`-এ ব্যর্থ, "sandbox or firewall that blocks connections" / "workerThreads" | Hostinger-এর বিল্ড সার্ভার Next.js-এর লোকাল সংযোগ আটকে দেয়। `frontend/next.config.ts`-এ `turbopackPluginRuntimeStrategy: "workerThreads"` যোগ করে ঠিক করা হয়েছে। সর্বশেষ কোড পুশ করে আবার ডিপ্লয় করুন। তবুও না হলে Build command দিন `npx next build --webpack`। |
+| ছবি দেখা যাচ্ছে না | `NEXT_PUBLIC_ASSET_ORIGIN` বিল্ডের সময় দেওয়া হয়নি, `APP_URL` ভুল, বা `php artisan storage:link` চালানো হয়নি। |
+| `sharp` মডিউল এরর | Windows বা Mac-এ বিল্ড হয়েছে। Linux-এ আবার বিল্ড করুন। |
+| পুরোনো কনটেন্ট দেখাচ্ছে | ব্যাকএন্ডের `FRONTEND_URL` বা `REVALIDATE_SECRET` ভুল। ৬০ সেকেন্ড অপেক্ষা করুন বা revalidate কমান্ড পরীক্ষা করুন। |
+| সাইটম্যাপে `localhost` | বিল্ডের সময় `NEXT_PUBLIC_SITE_URL` দেওয়া হয়নি। আবার বিল্ড করুন। |
+| "Too many redirects" | Hostinger-এর "Force HTTPS" ও `.htaccess`-এর HTTPS নিয়ম দুটোই চালু। একটি বন্ধ করুন। |
+| API-তে 500 | PHP ভার্সন বা এক্সটেনশন ঠিক নয়; `storage/logs/laravel.log` দেখুন; `storage/` ও `bootstrap/cache/` লেখার অনুমতি আছে কি না দেখুন। |
+
+> আমি আসল Hostinger অ্যাকাউন্টে এই ধাপগুলো চালিয়ে দেখিনি। প্রথম ডিপ্লয়ের পর উপরের যাচাই-কমান্ডগুলো চালিয়ে নিশ্চিত হয়ে নিন।
